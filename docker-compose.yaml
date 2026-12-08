@@ -1,0 +1,100 @@
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16
+    environment:
+      POSTGRES_DB: nimbus
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: nimbus-password
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./images/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U user -d nimbus"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: images/fastapi.dockerfile
+      args:
+        APP_MODULE: app.main:app
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://user:nimbus-password@postgres:5432/nimbus
+      DOMAIN_API_URL: http://info-api:80
+      DOMAIN_WRITE_TOKEN: ${DOMAIN_WRITE_TOKEN:-}
+      DOMAIN_TOKENS: &domain_tokens "${DOMAIN_TOKENS:-dev-student:alice:aurora:user,dev-anton:anton:aurora:user,dev-olga:olga:aurora:operator,dev-reviewer:boris:borealis:user}"
+      CONFIG_PATH: /code/config/active.json
+      LLM_MODE: live
+      OTEL_EXPORTER_OTLP_TRACES_ENDPOINT: http://jaeger:4318/v1/traces
+    ports:
+      - "8453:80"
+    volumes:
+      - ./config:/code/config:ro
+      - ./schema.sql:/code/schema.sql:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      info-api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "/code/.venv/bin/python", "-c", "import httpx; httpx.get('http://127.0.0.1:80/health', timeout=4).raise_for_status()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  info-api:
+    build:
+      context: .
+      dockerfile: images/fastapi.dockerfile
+      args:
+        APP_MODULE: info_api.main:app
+    environment:
+      STATE_PATH: /data/service_state.json
+      SEED_PATH: /seed/service_state.json
+      DOMAIN_WRITE_TOKEN: ${DOMAIN_WRITE_TOKEN:-}
+      DOMAIN_TOKENS: *domain_tokens
+    volumes:
+      - domainstate:/data
+      - ./data/service_state.json:/seed/service_state.json:ro
+    ports:
+      - "8454:80"
+    healthcheck:
+      test: ["CMD", "/code/.venv/bin/python", "-c", "import httpx; httpx.get('http://127.0.0.1:80/health', timeout=4).raise_for_status()"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  jaeger:
+    image: jaegertracing/all-in-one:1.62.0
+    environment:
+      COLLECTOR_OTLP_ENABLED: "true"
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  prometheus:
+    image: prom/prometheus:v2.53.0
+    volumes:
+      - ./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.1
+    ports:
+      - "9100:9100"
+    restart: unless-stopped
+
+volumes:
+  pgdata:
+  domainstate:
+  prometheus_data:

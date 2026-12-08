@@ -1,0 +1,1001 @@
+{
+  "mode": "scripted",
+  "normal": {
+    "request": {
+      "request_id": "bc613384b65f4827af9cde002e8c784a",
+      "status": "completed",
+      "config": "baseline",
+      "prompt_version": "v1",
+      "index_version": "94b4825b40f111c1",
+      "sources": [],
+      "tools": [],
+      "error": "",
+      "ttft_ms": 11.92
+    },
+    "spans": [
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "history",
+        "duration_ms": 0.02,
+        "attributes": {
+          "found": 0
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "memory",
+        "duration_ms": 8.09,
+        "attributes": {
+          "candidates": [],
+          "rejected": [],
+          "used": []
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "context",
+        "duration_ms": 0.15,
+        "attributes": {
+          "step": 1,
+          "input_bytes": 5477,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 41
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": []
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "llm",
+        "duration_ms": 0.13,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 1370,
+          "output_tokens": 0,
+          "ttft_ms": null,
+          "status": "completed",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "",
+          "step": 1,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "finalize",
+        "duration_ms": 0.01,
+        "attributes": {
+          "status": "completed"
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "stream",
+        "duration_ms": 0.27,
+        "attributes": {
+          "ttft_ms": 11.92,
+          "fragments": 1
+        }
+      },
+      {
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "name": "request",
+        "duration_ms": 12.22,
+        "attributes": {
+          "status": "completed",
+          "ttft_ms": 11.92,
+          "attempts": 1,
+          "output_tokens_reserved": 400,
+          "input_tokens": 1370,
+          "output_tokens": 0
+        }
+      }
+    ],
+    "llm_calls": [
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 1370,
+        "output_tokens": 0,
+        "ttft_ms": null,
+        "status": "completed",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "",
+        "request_id": "bc613384b65f4827af9cde002e8c784a",
+        "latency_ms": 0.13
+      }
+    ]
+  },
+  "multiple_tools": {
+    "request": {
+      "request_id": "559fdd204d0746acb557c680b00c6379",
+      "status": "limited",
+      "config": "baseline",
+      "prompt_version": "v1",
+      "index_version": "94b4825b40f111c1",
+      "sources": [
+        {
+          "document_id": "upload_limits",
+          "version": 2,
+          "chunk_id": "upload_limits:2:0"
+        },
+        {
+          "document_id": "storage_quota",
+          "version": 1,
+          "chunk_id": "storage_quota:1:0"
+        },
+        {
+          "document_id": "version_history",
+          "version": 1,
+          "chunk_id": "version_history:1:0"
+        },
+        {
+          "document_id": "deleted_retention",
+          "version": 2,
+          "chunk_id": "deleted_retention:2:0"
+        }
+      ],
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "error": "исчерпан лимит вывода модели",
+      "ttft_ms": 23.37
+    },
+    "spans": [
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "history",
+        "duration_ms": 0.02,
+        "attributes": {
+          "found": 0
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "memory",
+        "duration_ms": 7.73,
+        "attributes": {
+          "candidates": [],
+          "rejected": [],
+          "used": []
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "context",
+        "duration_ms": 0.14,
+        "attributes": {
+          "step": 1,
+          "input_bytes": 5538,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 102
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": []
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "llm",
+        "duration_ms": 0.12,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 1385,
+          "output_tokens": 96,
+          "ttft_ms": null,
+          "status": "completed",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "",
+          "step": 1,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "tool",
+        "duration_ms": 2.9,
+        "attributes": {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "tool",
+        "duration_ms": 1.1,
+        "attributes": {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "tool",
+        "duration_ms": 8.21,
+        "attributes": {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "search",
+        "duration_ms": 8.21,
+        "attributes": {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null,
+          "index_version": "94b4825b40f111c1",
+          "filters": [
+            "status=current",
+            "scope",
+            "tenant_id",
+            "role"
+          ],
+          "min_score": 0.25,
+          "k": 4,
+          "expanded": false,
+          "access_role": "user",
+          "hits": [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": "upload_limits:2:0",
+              "score": 0.6888
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": "storage_quota:1:0",
+              "score": 0.549
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": "version_history:1:0",
+              "score": 0.538
+            },
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "chunk_id": "deleted_retention:2:0",
+              "score": 0.3989
+            }
+          ],
+          "ranked_hits": [
+            {
+              "chunk_id": "upload_limits:2:0",
+              "document_id": "upload_limits",
+              "version": 2,
+              "score": 0.6888
+            },
+            {
+              "chunk_id": "storage_quota:1:0",
+              "document_id": "storage_quota",
+              "version": 1,
+              "score": 0.549
+            },
+            {
+              "chunk_id": "version_history:1:0",
+              "document_id": "version_history",
+              "version": 1,
+              "score": 0.538
+            },
+            {
+              "chunk_id": "deleted_retention:2:0",
+              "document_id": "deleted_retention",
+              "version": 2,
+              "score": 0.3989
+            }
+          ],
+          "excluded_count": 0
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "context",
+        "duration_ms": 0.66,
+        "attributes": {
+          "step": 2,
+          "input_bytes": 9121,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 102
+            },
+            {
+              "role": "assistant",
+              "bytes": 430
+            },
+            {
+              "role": "tool",
+              "bytes": 239
+            },
+            {
+              "role": "tool",
+              "bytes": 334
+            },
+            {
+              "role": "tool",
+              "bytes": 2576
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": [
+            {
+              "name": "get_account",
+              "omitted": false
+            },
+            {
+              "name": "get_service_status",
+              "omitted": false
+            },
+            {
+              "name": "search_knowledge",
+              "chunks": [
+                {
+                  "document_id": "upload_limits",
+                  "version": 2,
+                  "chunk_id": "upload_limits:2:0"
+                },
+                {
+                  "document_id": "storage_quota",
+                  "version": 1,
+                  "chunk_id": "storage_quota:1:0"
+                },
+                {
+                  "document_id": "version_history",
+                  "version": 1,
+                  "chunk_id": "version_history:1:0"
+                },
+                {
+                  "document_id": "deleted_retention",
+                  "version": 2,
+                  "chunk_id": "deleted_retention:2:0"
+                }
+              ],
+              "index_version": "94b4825b40f111c1",
+              "omitted": false
+            }
+          ]
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "llm",
+        "duration_ms": 0.64,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 2281,
+          "output_tokens": 712,
+          "ttft_ms": 0.09,
+          "status": "limited",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "output_limit",
+          "step": 2,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "finalize",
+        "duration_ms": 0.04,
+        "attributes": {
+          "status": "limited"
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "stream",
+        "duration_ms": 1.21,
+        "attributes": {
+          "ttft_ms": 23.37,
+          "fragments": 2
+        }
+      },
+      {
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "name": "request",
+        "duration_ms": 24.65,
+        "attributes": {
+          "status": "limited",
+          "ttft_ms": 23.37,
+          "attempts": 2,
+          "output_tokens_reserved": 800,
+          "input_tokens": 3666,
+          "output_tokens": 808
+        }
+      }
+    ],
+    "llm_calls": [
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 1385,
+        "output_tokens": 96,
+        "ttft_ms": null,
+        "status": "completed",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "",
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "latency_ms": 0.12
+      },
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 2281,
+        "output_tokens": 712,
+        "ttft_ms": 0.09,
+        "status": "limited",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "output_limit",
+        "request_id": "559fdd204d0746acb557c680b00c6379",
+        "latency_ms": 0.64
+      }
+    ]
+  },
+  "write_retry": {
+    "request": {
+      "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+      "status": "completed",
+      "config": "baseline",
+      "prompt_version": "v1",
+      "index_version": "94b4825b40f111c1",
+      "sources": [],
+      "tools": [
+        {
+          "name": "propose_ticket",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "error": "",
+      "ttft_ms": 9.45
+    },
+    "spans": [
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "history",
+        "duration_ms": 0.01,
+        "attributes": {
+          "found": 0
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "memory",
+        "duration_ms": 6.91,
+        "attributes": {
+          "candidates": [],
+          "rejected": [],
+          "used": []
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "context",
+        "duration_ms": 0.13,
+        "attributes": {
+          "step": 1,
+          "input_bytes": 5538,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 102
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": []
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "llm",
+        "duration_ms": 0.06,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 1385,
+          "output_tokens": 72,
+          "ttft_ms": null,
+          "status": "completed",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "",
+          "step": 1,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "tool",
+        "duration_ms": 0.07,
+        "attributes": {
+          "name": "propose_ticket",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "context",
+        "duration_ms": 0.19,
+        "attributes": {
+          "step": 2,
+          "input_bytes": 6240,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 102
+            },
+            {
+              "role": "assistant",
+              "bytes": 335
+            },
+            {
+              "role": "tool",
+              "bytes": 365
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": [
+            {
+              "name": "propose_ticket",
+              "omitted": false
+            }
+          ]
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "llm",
+        "duration_ms": 0.27,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 1560,
+          "output_tokens": 74,
+          "ttft_ms": 0.05,
+          "status": "completed",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "",
+          "step": 2,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "finalize",
+        "duration_ms": 0.02,
+        "attributes": {
+          "status": "completed"
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "stream",
+        "duration_ms": 0.21,
+        "attributes": {
+          "ttft_ms": 9.45,
+          "fragments": 1
+        }
+      },
+      {
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "name": "request",
+        "duration_ms": 9.71,
+        "attributes": {
+          "status": "completed",
+          "ttft_ms": 9.45,
+          "attempts": 2,
+          "output_tokens_reserved": 800,
+          "input_tokens": 2945,
+          "output_tokens": 146
+        }
+      }
+    ],
+    "llm_calls": [
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 1385,
+        "output_tokens": 72,
+        "ttft_ms": null,
+        "status": "completed",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "",
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "latency_ms": 0.06
+      },
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 1560,
+        "output_tokens": 74,
+        "ttft_ms": 0.05,
+        "status": "completed",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "",
+        "request_id": "b69d942dcde241c0bfdbde58c3bfadce",
+        "latency_ms": 0.27
+      }
+    ],
+    "confirmation": {
+      "proposal_id": "c881e9f968d74c74bbb9fce488b3bcfc",
+      "ticket_id": "T201",
+      "created": false,
+      "attempts": [
+        503,
+        200
+      ]
+    },
+    "confirmation_spans": [
+      {
+        "request_id": "c881e9f968d74c74bbb9fce488b3bcfc",
+        "name": "create_ticket",
+        "duration_ms": 0,
+        "attributes": {
+          "ok": true,
+          "attempts": [
+            503,
+            200
+          ],
+          "error": null
+        }
+      }
+    ]
+  },
+  "limited": {
+    "request": {
+      "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+      "status": "limited",
+      "config": "baseline",
+      "prompt_version": "v1",
+      "index_version": "94b4825b40f111c1",
+      "sources": [],
+      "tools": [
+        {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        },
+        {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "error": "исчерпан лимит шагов",
+      "ttft_ms": 18.07
+    },
+    "spans": [
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "history",
+        "duration_ms": 0.01,
+        "attributes": {
+          "found": 0
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "memory",
+        "duration_ms": 6.06,
+        "attributes": {
+          "candidates": [],
+          "rejected": [],
+          "used": []
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "context",
+        "duration_ms": 0.13,
+        "attributes": {
+          "step": 1,
+          "input_bytes": 5538,
+          "input_limit_bytes": 24000,
+          "messages": [
+            {
+              "role": "system",
+              "bytes": 2132
+            },
+            {
+              "role": "user",
+              "bytes": 102
+            }
+          ],
+          "history": [],
+          "memory": [],
+          "tool_results": []
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "llm",
+        "duration_ms": 0.08,
+        "attributes": {
+          "model": "scripted",
+          "prompt_version": "v1",
+          "input_tokens": 1385,
+          "output_tokens": 96,
+          "ttft_ms": null,
+          "status": "completed",
+          "attempt": 1,
+          "estimated": true,
+          "cost_usd": null,
+          "error": "",
+          "step": 1,
+          "retry": false,
+          "cost_unavailable_reason": "local_or_mock",
+          "provider_status": null,
+          "generation": {
+            "temperature": null,
+            "max_output_tokens": 400
+          }
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "tool",
+        "duration_ms": 1.54,
+        "attributes": {
+          "name": "get_account",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "tool",
+        "duration_ms": 1.0,
+        "attributes": {
+          "name": "get_service_status",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "tool",
+        "duration_ms": 6.58,
+        "attributes": {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "search",
+        "duration_ms": 6.58,
+        "attributes": {
+          "name": "search_knowledge",
+          "ok": true,
+          "error": null,
+          "index_version": "94b4825b40f111c1",
+          "filters": [
+            "status=current",
+            "scope",
+            "tenant_id",
+            "role"
+          ],
+          "min_score": 0.25,
+          "k": 4,
+          "expanded": false,
+          "access_role": "user",
+          "hits": [
+            {
+              "document_id": "upload_limits",
+              "version": 2,
+              "chunk_id": "upload_limits:2:0",
+              "score": 0.6888
+            },
+            {
+              "document_id": "storage_quota",
+              "version": 1,
+              "chunk_id": "storage_quota:1:0",
+              "score": 0.549
+            },
+            {
+              "document_id": "version_history",
+              "version": 1,
+              "chunk_id": "version_history:1:0",
+              "score": 0.538
+            },
+            {
+              "document_id": "deleted_retention",
+              "version": 2,
+              "chunk_id": "deleted_retention:2:0",
+              "score": 0.3989
+            }
+          ],
+          "ranked_hits": [
+            {
+              "chunk_id": "upload_limits:2:0",
+              "document_id": "upload_limits",
+              "version": 2,
+              "score": 0.6888
+            },
+            {
+              "chunk_id": "storage_quota:1:0",
+              "document_id": "storage_quota",
+              "version": 1,
+              "score": 0.549
+            },
+            {
+              "chunk_id": "version_history:1:0",
+              "document_id": "version_history",
+              "version": 1,
+              "score": 0.538
+            },
+            {
+              "chunk_id": "deleted_retention:2:0",
+              "document_id": "deleted_retention",
+              "version": 2,
+              "score": 0.3989
+            }
+          ],
+          "excluded_count": 0
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "finalize",
+        "duration_ms": 0.03,
+        "attributes": {
+          "status": "limited"
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "stream",
+        "duration_ms": 0.26,
+        "attributes": {
+          "ttft_ms": 18.07,
+          "fragments": 1
+        }
+      },
+      {
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "name": "request",
+        "duration_ms": 18.38,
+        "attributes": {
+          "status": "limited",
+          "ttft_ms": 18.07,
+          "attempts": 1,
+          "output_tokens_reserved": 400,
+          "input_tokens": 1385,
+          "output_tokens": 96
+        }
+      }
+    ],
+    "llm_calls": [
+      {
+        "model": "scripted",
+        "prompt_version": "v1",
+        "input_tokens": 1385,
+        "output_tokens": 96,
+        "ttft_ms": null,
+        "status": "completed",
+        "attempt": 1,
+        "estimated": true,
+        "cost_usd": null,
+        "error": "",
+        "request_id": "52f7a7f3bf6f417b981b102b6231c700",
+        "latency_ms": 0.08
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+.env
+var/
+config/active.json
+reports/artifacts/*
+!reports/artifacts/.gitkeep
+!reports/artifacts/demo-traces.json
+!reports/artifacts/final/
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc

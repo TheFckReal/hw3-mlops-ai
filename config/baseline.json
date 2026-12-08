@@ -1,0 +1,39 @@
+{
+  "name": "baseline",
+  "prompt_version": "v1",
+  "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "embedding_dim": 384,
+  "search": {
+    "k": 4,
+    "expand": false,
+    "min_score": 0.25
+  },
+  "llm": {
+    "temperature": 0,
+    "max_output_tokens": 400
+  },
+  "budget": {
+    "max_steps": 4,
+    "max_tool_calls": 6,
+    "max_llm_calls": 4,
+    "max_llm_attempts_per_call": 3,
+    "max_repeated_tool_calls": 2,
+    "max_input_bytes": 24000,
+    "max_request_output_tokens": 1600,
+    "max_request_seconds": 25,
+    "max_parallel_requests": 8
+  },
+  "context": {
+    "max_chunks": 4,
+    "max_history_messages": 8,
+    "max_memory": 3
+  },
+  "pricing": {
+    "currency": "USD",
+    "source": "https://groq.com/pricing",
+    "as_of": "2026-12-07",
+    "input_per_million": 0,
+    "output_per_million": 0,
+    "note": "Бесплатный тариф Groq: денежная оценка 0. Без usage локальная оценка токенов составляет один токен на четыре байта UTF-8 и помечается estimated."
+  }
+}
