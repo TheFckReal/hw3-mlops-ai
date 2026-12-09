@@ -5,7 +5,6 @@ import uuid
 from pydantic import BaseModel, Field, ValidationError
 
 from app.clients.embeddings import embed
-from app.services.rag import expand_query
 
 
 class SearchArgs(BaseModel):
@@ -79,19 +78,24 @@ async def execute(name: str, arguments: dict, ctx) -> dict:
     except ValidationError:
         return {"ok": False, "error": "invalid_arguments", "ignored": ignored}
     if name == "search_knowledge":
-        query = expand_query(parsed.query) if ctx.settings.search_expand else parsed.query
+        query = parsed.query
         vector = await asyncio.to_thread(embed, query, settings=ctx.settings)
         found = await ctx.repo.search(
             vector,
             ctx.identity.tenant_id,
             ctx.identity.role,
             ctx.settings.search_k,
+            **({"query": query} if ctx.settings.search_hybrid else {}),
         )
-        strong = [hit for hit in found["hits"] if hit["score"] >= ctx.settings.min_score]
+        strong = [
+            {key: value for key, value in hit.items() if key != "lexical_match"}
+            for hit in found["hits"]
+            if hit["score"] >= ctx.settings.min_score or hit.get("lexical_match")
+        ]
         payload = {
             **found, "hits": strong[: ctx.settings.max_chunks],
             "ranked_hits": [
-                {key: hit[key] for key in ("chunk_id", "document_id", "version", "score")}
+                {key: hit[key] for key in ("chunk_id", "document_id", "version", "score", "lexical_match") if key in hit}
                 for hit in found["hits"]
             ],
         }

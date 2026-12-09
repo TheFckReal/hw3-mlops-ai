@@ -138,7 +138,7 @@ def create_app(repo=None, domain=None, llm=None, settings: Settings | None = Non
         return {
             "name": settings.name,
             "prompt_version": settings.prompt_version,
-            "search_expand": settings.search_expand,
+            "search_strategy": "hybrid_bm25" if settings.search_hybrid else "dense",
             "search_k": settings.search_k,
             "embedder": settings.embedder,
             "llm_mode": "scripted" if isinstance(model, ScriptedLLM) else "live",

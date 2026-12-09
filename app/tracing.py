@@ -11,7 +11,7 @@ _active_tracer = ContextVar("active_tracer", default=None)
 _OPERATIONS = {"history", "memory", "context", "tool", "search", "llm", "finalize", "stream", "request", "create_ticket"}
 _FIELDS = {
     "name", "ok", "status", "step", "attempt", "attempts", "retry", "http_status", "provider_status",
-    "model", "prompt_version", "index_version", "k", "expanded", "min_score", "excluded_count", "found",
+    "model", "prompt_version", "index_version", "k", "search_strategy", "min_score", "excluded_count", "found",
     "input_bytes", "input_tokens", "output_tokens", "estimated", "ttft_ms", "cost_usd", "cost_unavailable_reason",
 }
 

@@ -2,6 +2,8 @@
 
 Оценщик и нагрузчик обращаются к уже запущенному серверу через HTTP. Параметры `--base-url`, `--info-url` (только eval) и `--artifact-dir` позволяют запускать их отдельно от Compose. Токены можно переопределить через `EVAL_TOKEN_ALICE`, `EVAL_TOKEN_ANTON`, `EVAL_TOKEN_OLGA`, `EVAL_TOKEN_BORIS`; токены не записываются в артефакты. Поддерживаются `python -m eval.run` и `python -m eval.load` из корня проекта.
 
+После обновления проекта пересоберите образы (`make up`), затем переключайте профиль через `make use-baseline` / `make use-candidate`. Если остался `config/active.json` со старым `search.expand: true`, до сборки обновите его командой `cp config/baseline.json config/active.json`. В `/api/config` ожидается `search_strategy: dense` для baseline и `hybrid_bm25` для candidate. Для нового сравнения укажите отдельный `--artifact-dir`, чтобы сохранить результаты предыдущего кандидата.
+
 ```bash
 # После переключения сервера на соответствующую конфигурацию:
 uv run python -m eval.run --config baseline --cases data/cases_eval.jsonl --repeats 2
@@ -45,4 +47,4 @@ docker compose exec -T -e PYTHONPATH=/code app uv run python \
   /tmp/report-compare.py /tmp/report-cases.jsonl /tmp/report-state.json
 ```
 
-Этот контроль не вызывает LLM и не оценивает выбор запроса агентом, переданный контекст или текст ответа.
+Этот контроль не вызывает LLM и не оценивает выбор запроса агентом, переданный контекст или текст ответа. В сводке — попадание хотя бы одного нужного документа, наличие всех обязательных документов и p95 времени вызова инструмента после прогрева эмбеддера. p95 на восьми вопросах — ориентир, а не нагрузочный замер.

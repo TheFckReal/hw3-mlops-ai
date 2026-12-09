@@ -83,6 +83,30 @@ def test_search_filters_before_top_k_without_disclosing_hidden_hits(kind):
 
 
 @pytest.mark.parametrize("kind", ["memory", "postgres"])
+def test_hybrid_search_filters_corpus_and_finds_exact_match(kind):
+    async def run():
+        async with repository(kind) as repo:
+            await repo.replace_chunks([
+                chunk("dense", high_score=True),
+                {**chunk("exact"), "body": "Открыт инцидент INC-23"},
+                {**chunk("foreign", scope="tenant", tenant="other", high_score=True), "body": "INC-23"},
+                {**chunk("operator", scope="operator", tenant="tenant", high_score=True), "body": "INC-23"},
+                {**chunk("inactive", active=False, high_score=True), "body": "INC-23"},
+            ], "v1")
+            vector = [1.0, 0.0] + [0.0] * 382
+            baseline = await repo.search(vector, "tenant", "user", 1)
+            assert [hit["document_id"] for hit in baseline["hits"]] == ["dense"]
+            no_match = await repo.search(vector, "tenant", "user", 1, query="nonexistent")
+            assert no_match == baseline
+            result = await repo.search(vector, "tenant", "user", 1, query="INC‑23")
+            assert [hit["document_id"] for hit in result["hits"]] == ["exact"]
+            assert result["hits"][0]["lexical_match"] is True
+            assert result["index_version"] == "v1" and result["excluded"] == []
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("kind", ["memory", "postgres"])
 def test_replace_deactivates_removed_ordinals_inactive_and_empty_index(kind):
     async def run():
         async with repository(kind) as repo:

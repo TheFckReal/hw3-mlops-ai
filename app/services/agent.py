@@ -484,7 +484,7 @@ async def _execute(turn, call):
                 "filters": outcome.get("filters", []),
                 "min_score": turn.settings.min_score,
                 "k": turn.settings.search_k,
-                "expanded": turn.settings.search_expand,
+                "search_strategy": "hybrid_bm25" if turn.settings.search_hybrid else "dense",
                 "access_role": turn.identity.role,
                 "hits": [{**_chunk_ref(hit), "score": hit["score"]} for hit in outcome.get("hits", [])],
                 "ranked_hits": outcome.get("ranked_hits", []),

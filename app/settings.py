@@ -14,7 +14,7 @@ class Settings:
     embedder: str
     embedding_dim: int
     search_k: int
-    search_expand: bool
+    search_hybrid: bool
     min_score: float
     temperature: float
     max_output_tokens: int
@@ -48,6 +48,9 @@ def load_settings(path: Path | None = None) -> Settings:
     if not configured.is_file():
         configured = ROOT / "config" / "baseline.json"
     data = json.loads(configured.read_text(encoding="utf-8"))
+    search = data["search"]
+    if "hybrid" not in search and search.get("expand"):
+        raise ValueError(f"{configured}: старый профиль search.expand; выберите актуальный candidate.json или baseline.json")
     prompt_path = ROOT / "config" / "prompts" / f"{data['prompt_version']}.txt"
     return Settings(
         name=data["name"],
@@ -55,9 +58,9 @@ def load_settings(path: Path | None = None) -> Settings:
         prompt=prompt_path.read_text(encoding="utf-8"),
         embedder=data["embedder"],
         embedding_dim=data["embedding_dim"],
-        search_k=data["search"]["k"],
-        search_expand=data["search"]["expand"],
-        min_score=data["search"]["min_score"],
+        search_k=search["k"],
+        search_hybrid=search.get("hybrid", False),
+        min_score=search["min_score"],
         temperature=data["llm"]["temperature"],
         max_output_tokens=data["llm"]["max_output_tokens"],
         max_steps=data["budget"]["max_steps"],

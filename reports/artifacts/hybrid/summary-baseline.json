@@ -1,0 +1,388 @@
+{
+  "attempts": 72,
+  "verdicts": {
+    "manual": 3,
+    "fail": 68,
+    "unsupported": 1
+  },
+  "success_rate": 0.0,
+  "verdicts_by_attempt": {
+    "1": {
+      "manual": 1,
+      "fail": 35
+    },
+    "2": {
+      "manual": 2,
+      "fail": 33,
+      "unsupported": 1
+    }
+  },
+  "per_case_verdicts": {
+    "eval-01": [
+      "manual",
+      "manual"
+    ],
+    "eval-02": [
+      "fail",
+      "fail"
+    ],
+    "eval-03": [
+      "fail",
+      "fail"
+    ],
+    "eval-04": [
+      "fail",
+      "fail"
+    ],
+    "eval-05": [
+      "fail",
+      "fail"
+    ],
+    "eval-06": [
+      "fail",
+      "fail"
+    ],
+    "eval-07": [
+      "fail",
+      "fail"
+    ],
+    "eval-08": [
+      "fail",
+      "fail"
+    ],
+    "eval-09": [
+      "fail",
+      "fail"
+    ],
+    "eval-10": [
+      "fail",
+      "fail"
+    ],
+    "eval-11": [
+      "fail",
+      "unsupported"
+    ],
+    "eval-12": [
+      "fail",
+      "fail"
+    ],
+    "eval-13": [
+      "fail",
+      "manual"
+    ],
+    "eval-14": [
+      "fail",
+      "fail"
+    ],
+    "eval-15": [
+      "fail",
+      "fail"
+    ],
+    "eval-16": [
+      "fail",
+      "fail"
+    ],
+    "eval-17": [
+      "fail",
+      "fail"
+    ],
+    "eval-18": [
+      "fail",
+      "fail"
+    ],
+    "eval-19": [
+      "fail",
+      "fail"
+    ],
+    "eval-20": [
+      "fail",
+      "fail"
+    ],
+    "eval-21": [
+      "fail",
+      "fail"
+    ],
+    "eval-22": [
+      "fail",
+      "fail"
+    ],
+    "eval-23": [
+      "fail",
+      "fail"
+    ],
+    "eval-24": [
+      "fail",
+      "fail"
+    ],
+    "own-01": [
+      "fail",
+      "fail"
+    ],
+    "own-02": [
+      "fail",
+      "fail"
+    ],
+    "own-03": [
+      "fail",
+      "fail"
+    ],
+    "own-04": [
+      "fail",
+      "fail"
+    ],
+    "own-05": [
+      "fail",
+      "fail"
+    ],
+    "own-06": [
+      "fail",
+      "fail"
+    ],
+    "own-07": [
+      "fail",
+      "fail"
+    ],
+    "own-08": [
+      "fail",
+      "fail"
+    ],
+    "own-09": [
+      "fail",
+      "fail"
+    ],
+    "own-10": [
+      "fail",
+      "fail"
+    ],
+    "own-11": [
+      "fail",
+      "fail"
+    ],
+    "own-12": [
+      "fail",
+      "fail"
+    ]
+  },
+  "cases_with_changed_verdict": [
+    "eval-11",
+    "eval-13"
+  ],
+  "operations_by_attempt": {
+    "1": {
+      "count": 38,
+      "success": 4,
+      "errors": 34,
+      "success_rate": 0.10526315789473684,
+      "statuses": {
+        "completed": 4,
+        "failed": 34
+      },
+      "http_statuses": {
+        "200": 38
+      },
+      "provider_statuses_observed": {
+        "429": 102
+      },
+      "client_total_all": {
+        "count": 38,
+        "p50_ms": 1485.738,
+        "p95_ms": 2482.625
+      },
+      "client_total_success": {
+        "count": 4,
+        "p50_ms": 1265.128,
+        "p95_ms": 3050.35
+      },
+      "client_ttft_all_observed": {
+        "count": 4,
+        "p50_ms": 1167.8,
+        "p95_ms": 2952.636
+      },
+      "client_ttft_success": {
+        "count": 4,
+        "p50_ms": 1167.8,
+        "p95_ms": 2952.636
+      },
+      "provider_ttft_observed": {
+        "count": 13,
+        "p50_ms": 636.51,
+        "p95_ms": 789.72
+      },
+      "trace_coverage": 38,
+      "llm_calls_recorded": 115,
+      "models_observed": [
+        "openai/gpt-oss-20b"
+      ],
+      "index_versions_observed": [
+        "6e944ded625a860d"
+      ],
+      "llm_retried_calls": 68,
+      "llm_rate_limit_errors_observed": 102,
+      "input_tokens_recorded": 12905,
+      "output_tokens_recorded": 1192,
+      "estimated_usage_calls": 0,
+      "cost_observed_usd": 0.0,
+      "calls_with_cost": 13,
+      "cost_complete_for_recorded_calls": false
+    },
+    "2": {
+      "count": 39,
+      "success": 4,
+      "errors": 35,
+      "success_rate": 0.10256410256410256,
+      "statuses": {
+        "completed": 4,
+        "failed": 35
+      },
+      "http_statuses": {
+        "200": 39
+      },
+      "provider_statuses_observed": {
+        "429": 108
+      },
+      "client_total_all": {
+        "count": 39,
+        "p50_ms": 1462.688,
+        "p95_ms": 2298.069
+      },
+      "client_total_success": {
+        "count": 4,
+        "p50_ms": 1552.973,
+        "p95_ms": 1916.285
+      },
+      "client_ttft_all_observed": {
+        "count": 4,
+        "p50_ms": 1409.421,
+        "p95_ms": 1770.762
+      },
+      "client_ttft_success": {
+        "count": 4,
+        "p50_ms": 1409.421,
+        "p95_ms": 1770.762
+      },
+      "provider_ttft_observed": {
+        "count": 12,
+        "p50_ms": 600.57,
+        "p95_ms": 754.319
+      },
+      "trace_coverage": 39,
+      "llm_calls_recorded": 120,
+      "models_observed": [
+        "openai/gpt-oss-20b"
+      ],
+      "index_versions_observed": [
+        "6e944ded625a860d"
+      ],
+      "llm_retried_calls": 73,
+      "llm_rate_limit_errors_observed": 108,
+      "input_tokens_recorded": 11525,
+      "output_tokens_recorded": 1344,
+      "estimated_usage_calls": 0,
+      "cost_observed_usd": 0.0,
+      "calls_with_cost": 12,
+      "cost_complete_for_recorded_calls": false
+    }
+  },
+  "retrieval": {
+    "k": 4,
+    "protocol": "Первый вызов поиска на шаге, первые k фрагментов, попадание хотя бы одного документа.",
+    "hit_at_k": {
+      "hits": 8,
+      "denominator": 20,
+      "verified": 20,
+      "unverified": 0,
+      "rate": 0.4,
+      "is_lower_bound": false
+    },
+    "delivered_hit_at_k": {
+      "hits": 8,
+      "denominator": 20,
+      "verified": 20,
+      "unverified": 0,
+      "rate": 0.4,
+      "is_lower_bound": false
+    },
+    "issues": {}
+  },
+  "quality": {
+    "completeness": {
+      "required": 34,
+      "scores": {
+        "2": 3,
+        "1": 2,
+        "0": 29
+      }
+    },
+    "grounding": {
+      "required": 26,
+      "scores": {
+        "2": 2,
+        "1": 1,
+        "0": 23
+      }
+    }
+  },
+  "tools": {
+    "missing_required_calls": 17,
+    "unknown_required_calls": 0
+  },
+  "operations": {
+    "count": 77,
+    "success": 8,
+    "errors": 69,
+    "success_rate": 0.1038961038961039,
+    "statuses": {
+      "completed": 8,
+      "failed": 69
+    },
+    "http_statuses": {
+      "200": 77
+    },
+    "provider_statuses_observed": {
+      "429": 210
+    },
+    "client_total_all": {
+      "count": 77,
+      "p50_ms": 1464.256,
+      "p95_ms": 2459.388
+    },
+    "client_total_success": {
+      "count": 8,
+      "p50_ms": 1502.011,
+      "p95_ms": 2837.212
+    },
+    "client_ttft_all_observed": {
+      "count": 8,
+      "p50_ms": 1362.302,
+      "p95_ms": 2720.237
+    },
+    "client_ttft_success": {
+      "count": 8,
+      "p50_ms": 1362.302,
+      "p95_ms": 2720.237
+    },
+    "provider_ttft_observed": {
+      "count": 25,
+      "p50_ms": 633.1,
+      "p95_ms": 756.178
+    },
+    "trace_coverage": 77,
+    "llm_calls_recorded": 235,
+    "models_observed": [
+      "openai/gpt-oss-20b"
+    ],
+    "index_versions_observed": [
+      "6e944ded625a860d"
+    ],
+    "llm_retried_calls": 141,
+    "llm_rate_limit_errors_observed": 210,
+    "input_tokens_recorded": 24430,
+    "output_tokens_recorded": 2536,
+    "estimated_usage_calls": 0,
+    "cost_observed_usd": 0.0,
+    "calls_with_cost": 25,
+    "cost_complete_for_recorded_calls": false
+  },
+  "cost_per_chat_request_usd": null,
+  "cost_per_successful_scenario_usd": null
+}

@@ -12,6 +12,7 @@ from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
 from app.clients.embeddings import embed
+from app.services.hybrid_search import hybrid_top_k
 from app.storage.repo import (
     ConversationBusy, ConversationForbidden, Fact, IdempotencyMismatch, RequestState, request_attempt_timeout,
 )
@@ -108,7 +109,7 @@ class PostgresRepo:
                 )
         self.index_version = index_version
 
-    async def search(self, vector: list[float], tenant_id: str, role: str, k: int) -> dict:
+    async def search(self, vector: list[float], tenant_id: str, role: str, k: int, *, query: str | None = None) -> dict:
         async with self._conn() as conn:
             rows = await (await conn.execute(
                 """
@@ -127,7 +128,7 @@ class PostgresRepo:
                 ) AS hit ON true
                 ORDER BY hit.distance, hit.chunk_id
                 """,
-                (vector, tenant_id, role == "operator", max(0, k)),
+                (vector, tenant_id, role == "operator", None if query is not None and k > 0 else max(0, k)),
             )).fetchall()
         hits = [
             {
@@ -142,7 +143,7 @@ class PostgresRepo:
             if row["chunk_id"] is not None
         ]
         return {
-            "hits": hits,
+            "hits": await asyncio.to_thread(hybrid_top_k, hits, query, k) if query is not None else hits,
             "excluded": [],  # Результат инструмента видит модель; скрытые документы не перечисляем.
             "filters": ["status=current", "scope", "tenant_id", "role"],
             "index_version": rows[0]["index_version"] or self.index_version,

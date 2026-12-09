@@ -9,7 +9,8 @@ import pytest
 from app import seed
 from app.clients.embeddings import embed
 from app.services import rag, tools
-from app.services.rag import expand_query, index_documents, load_knowledge, split_text
+from app.services.hybrid_search import hybrid_top_k
+from app.services.rag import index_documents, load_knowledge, split_text
 from app.settings import load_settings
 from app.storage.repo import MemoryRepo
 
@@ -26,8 +27,6 @@ async def indexed():
 
 
 async def search(repo: MemoryRepo, query: str, role: str = "user", tenant: str = "aurora"):
-    if query.startswith("expand:"):
-        query = expand_query(query.removeprefix("expand:"))
     return await repo.search(await asyncio.to_thread(embed, query), tenant, role, 4)
 
 
@@ -98,12 +97,32 @@ def test_reindex_does_not_duplicate_chunks():
     asyncio.run(run())
 
 
-def test_query_expansion_changes_the_query():
-    raw = "Business сохраняет сто дней истории файла?"
-    expanded = expand_query(raw)
-    assert "100" in expanded
-    assert "версии" in expanded
-    assert expanded != raw
+def test_hybrid_tool_delivers_lexical_match_below_cosine_cutoff(monkeypatch):
+    async def run():
+        repo = MemoryRepo()
+        settings = replace(load_settings(), search_hybrid=True, search_k=1)
+        monkeypatch.setattr(tools, "embed", lambda *args, **kwargs: [1.0, 0.0])
+        await repo.replace_chunks([
+            {**DOCUMENT, "chunk_id": "a", "body": "Векторный результат", "embedding": [1.0, 0.0], "active": True},
+            {**DOCUMENT, "chunk_id": "b", "body": "Сбой INC-23", "embedding": [0.0, 1.0], "active": True},
+        ], "v1")
+        ctx = SimpleNamespace(repo=repo, settings=settings, identity=SimpleNamespace(tenant_id="t", role="user"))
+        result = await tools.execute("search_knowledge", {"query": "INC‑23"}, ctx)
+        assert result["query"] == "INC‑23"
+        assert [hit["chunk_id"] for hit in result["hits"]] == ["b"]
+        assert result["ranked_hits"][0]["lexical_match"] is True
+        assert "lexical_match" not in result["hits"][0]
+
+    asyncio.run(run())
+
+
+def test_hybrid_prioritizes_document_found_by_both_rankings():
+    dense = [
+        {"chunk_id": "dense", "title": "", "text": "Векторный результат"},
+        {"chunk_id": "both", "title": "", "text": "Открыт инцидент INC-23"},
+        {"chunk_id": "sparse", "title": "", "text": "INC-23"},
+    ]
+    assert [r["chunk_id"] for r in hybrid_top_k(dense, "INC-23", 2)] == ["both", "sparse"]
 
 
 def test_index_embeddings_run_off_event_loop_and_replace_is_awaited(monkeypatch):

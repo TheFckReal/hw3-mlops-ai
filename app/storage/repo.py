@@ -7,6 +7,7 @@ from copy import deepcopy
 from dataclasses import dataclass, field, replace
 
 from app.clients.embeddings import embed
+from app.services.hybrid_search import hybrid_top_k
 from app.services.rag import can_read_chunk
 from app.tracing import export_span
 
@@ -105,7 +106,7 @@ class MemoryRepo:
             self.chunks = list(stored.values())
             self.index_version = index_version
 
-    async def search(self, vector: list[float], tenant_id: str, role: str, k: int) -> dict:
+    async def search(self, vector: list[float], tenant_id: str, role: str, k: int, *, query: str | None = None) -> dict:
         async with self._lock:
             ranked = sorted(
                 (
@@ -114,7 +115,7 @@ class MemoryRepo:
                     if chunk["active"] and can_read_chunk(chunk, tenant_id, role)
                 ),
                 key=lambda item: (-item["score"], item["chunk_id"]),
-            )[:max(0, k)]
+            )
             index_version = self.index_version
         hits = [
             {
@@ -125,10 +126,10 @@ class MemoryRepo:
                 "score": round(chunk["score"], 4),
                 "text": chunk["body"],
             }
-            for chunk in ranked
+            for chunk in (ranked[:max(0, k)] if query is None else ranked)
         ]
         return {
-            "hits": hits,
+            "hits": await asyncio.to_thread(hybrid_top_k, hits, query, k) if query is not None else hits,
             "excluded": [],  # Результат инструмента видит модель; скрытые документы не перечисляем.
             "filters": ["status=current", "scope", "tenant_id", "role"],
             "index_version": index_version,

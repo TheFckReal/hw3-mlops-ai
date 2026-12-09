@@ -4,7 +4,7 @@
     "server_config": {
       "name": "baseline",
       "prompt_version": "v1",
-      "search_expand": false,
+      "search_strategy": "dense",
       "search_k": 4,
       "embedder": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
       "llm_mode": "live",
@@ -18,7 +18,7 @@
       "embedding_dim": 384,
       "search": {
         "k": 4,
-        "expand": false,
+        "hybrid": false,
         "min_score": 0.25
       },
       "llm": {
@@ -54,21 +54,21 @@
       "seed": null,
       "note": "Серверный seed не наблюдается; temperature — в локальной конфигурации."
     },
-    "git_commit": "bc7cb1af0922c35d6da45e389a0636fc8edb159053c933e06f5449040495b0a2",
-    "git_dirty": true,
+    "git_commit": "45452dbb3e8568b5decdb84d265d2fd6880bf9b708dded80f8739ac5899a4eda",
+    "git_dirty": false,
     "python": "3.13.7",
     "httpx": "0.29.0",
     "local_files_sha256": {
-      "data/knowledge.jsonl": "956ce8845d9bece9815a6241d0aa3b3739fa03f7d1051a35903c9bd42146c243",
+      "data/knowledge.jsonl": "69820e08330a781f8924c40be9cf126d8887379cf5935cff9b113964c1c34a8b",
       "data/service_state.json": "a94583581147bb94f4cd28433afbfebd26f552131f22863a179dc30ecf50cf0b",
-      "uv.lock": "b54bab5960488ce34c84b676000e64d16062f1e4d0d9b864d7e82788a1cc873c",
-      "app/services/tools.py": "0dc93c141c1e49d78ca6cdffcb1226ee5a5a3ce09a87a907f7aa5975c03da597",
+      "uv.lock": "3b296d9aac60fe2c8a80574a400c2a0c2e0743a0e4fe2af9ffc08593ae8045ed",
+      "app/services/tools.py": "26d31de7e39062f9e1ab3a02bf10d58d56ea78e601f8556b62a76c3ad54bf99a",
       "schema.sql": "13ff8694a645f3dbc84f4bbef8cf2f50c45316e961e057b2b57882cfb6caedeb",
       "eval/common.py": "36548ae24fefaff570630fec88963f025933a8d73ea750ffee08ed9263892a06",
       "eval/load.py": "673d5bef291f1cd89afbb0c92fadf555c7f13557ce1b38e3db84df05982ba8ae",
       "eval/quality.py": "6a83a67d339a9765d4c597ab6e1a007af515a7779074ec5114c229d5e671e052",
       "eval/run.py": "00b329ecfad09d27b03638aeab1565a76c926c9e1c344048d745b44f822fa17e",
-      "config/baseline.json": "2a71156e6059bed3bea0e76e9046a006bb3eb910e205e2d13ae4b282c82d077c",
+      "config/baseline.json": "fe38749125d5826a3d7cea2522c4976dd3fb518cd4cfc8797345415506ec867b",
       "config/prompts/v1.txt": "3c41b353c831688868edcaf5de573e68eefea2d66d8689f919bb887c7f80fc4c"
     },
     "timing": "TTFT: первый SSE token с непробельным текстом; total: до EOF/ошибки, без чтения трасс.",
@@ -83,7 +83,7 @@
         "Есть ли сейчас проблема с загрузкой у нас?",
         "Сколько дней хранится корзина на Team?"
       ],
-      "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
+      "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
       "user": "alice",
       "timeout_s": 60,
       "allow_scripted": false
@@ -103,52 +103,52 @@
     "provider_statuses_observed": {},
     "client_total_all": {
       "count": 6,
-      "p50_ms": 1274.73,
-      "p95_ms": 1445.638
+      "p50_ms": 1386.28,
+      "p95_ms": 1791.318
     },
     "client_total_success": {
       "count": 6,
-      "p50_ms": 1274.73,
-      "p95_ms": 1445.638
+      "p50_ms": 1386.28,
+      "p95_ms": 1791.318
     },
     "client_ttft_all_observed": {
       "count": 6,
-      "p50_ms": 1177.106,
-      "p95_ms": 1362.265
+      "p50_ms": 1298.099,
+      "p95_ms": 1672.674
     },
     "client_ttft_success": {
       "count": 6,
-      "p50_ms": 1177.106,
-      "p95_ms": 1362.265
+      "p50_ms": 1298.099,
+      "p95_ms": 1672.674
     },
     "provider_ttft_observed": {
-      "count": 12,
-      "p50_ms": 495.21,
-      "p95_ms": 720.903
+      "count": 13,
+      "p50_ms": 526.54,
+      "p95_ms": 692.946
     },
     "trace_coverage": 6,
-    "llm_calls_recorded": 12,
+    "llm_calls_recorded": 13,
     "models_observed": [
       "openai/gpt-oss-20b"
     ],
     "index_versions_observed": [
-      "94b4825b40f111c1"
+      "6e944ded625a860d"
     ],
     "llm_retried_calls": 0,
     "llm_rate_limit_errors_observed": 0,
-    "input_tokens_recorded": 11811,
-    "output_tokens_recorded": 919,
+    "input_tokens_recorded": 13364,
+    "output_tokens_recorded": 1040,
     "estimated_usage_calls": 0,
     "cost_observed_usd": 0.0,
-    "calls_with_cost": 12,
+    "calls_with_cost": 13,
     "cost_complete_for_recorded_calls": true,
     "config": "baseline",
     "concurrency": 1,
-    "elapsed_s": 149.826366,
-    "ttft_p50": 1177.106,
-    "ttft_p95": 1362.265,
-    "total_p50": 1274.73,
-    "total_p95": 1445.638,
+    "elapsed_s": 149.966598,
+    "ttft_p50": 1298.099,
+    "ttft_p95": 1672.674,
+    "total_p50": 1386.28,
+    "total_p95": 1791.318,
     "rps": 0.04,
     "success_rps": 0.04,
     "p95_note": "Линейная интерполяция рангов; на 30 точках p95 зависит от нескольких самых медленных запросов."
@@ -159,14 +159,2300 @@
       "index": 0,
       "input": {
         "conversation_id": "warmup-0",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
         "text": "Можно загрузить файл 800 МиБ на Team?",
-        "idempotency_key": "14b619e1f6794580b84688f59ffbb0c6"
+        "idempotency_key": "a3490515730546439042f0d74ad4be91"
       },
       "http": 200,
       "http_body": null,
-      "ttft_ms": 1129.03,
-      "duration_ms": 1224.696,
+      "ttft_ms": null,
+      "duration_ms": 1399.279,
+      "success": false,
+      "status": "failed",
+      "error": "Чат не завершился успешно: status=failed, request_id=914a4514c21043cd9fd916384f23e9e6",
+      "events": [
+        [
+          "done",
+          {
+            "request_id": "914a4514c21043cd9fd916384f23e9e6",
+            "status": "failed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "RateLimitError",
+            "answer": ""
+          }
+        ]
+      ],
+      "answer": "",
+      "done": {
+        "request_id": "914a4514c21043cd9fd916384f23e9e6",
+        "status": "failed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "RateLimitError",
+        "answer": ""
+      },
+      "request_id": "914a4514c21043cd9fd916384f23e9e6",
+      "trace": {
+        "request": {
+          "request_id": "914a4514c21043cd9fd916384f23e9e6",
+          "status": "failed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [],
+          "tools": [],
+          "error": "RateLimitError",
+          "ttft_ms": null
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 7.56,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 27.0,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.15,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 88
+                }
+              ],
+              "input_bytes": 5524,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 312.7,
+            "attributes": {
+              "step": 1,
+              "error": "RateLimitError",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "failed",
+              "attempt": 1,
+              "ttft_ms": null,
+              "cost_usd": null,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "prompt_version": "v1",
+              "provider_status": 429,
+              "cost_unavailable_reason": "usage_unavailable"
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 131.59,
+            "attributes": {
+              "step": 1,
+              "error": "RateLimitError",
+              "model": "openai/gpt-oss-20b",
+              "retry": true,
+              "status": "failed",
+              "attempt": 2,
+              "ttft_ms": null,
+              "cost_usd": null,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "prompt_version": "v1",
+              "provider_status": 429,
+              "cost_unavailable_reason": "usage_unavailable"
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 161.97,
+            "attributes": {
+              "step": 1,
+              "error": "RateLimitError",
+              "model": "openai/gpt-oss-20b",
+              "retry": true,
+              "status": "failed",
+              "attempt": 3,
+              "ttft_ms": null,
+              "cost_usd": null,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "prompt_version": "v1",
+              "provider_status": 429,
+              "cost_unavailable_reason": "usage_unavailable"
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 8.4,
+            "attributes": {
+              "status": "failed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 0.0,
+            "attributes": {
+              "ttft_ms": null,
+              "fragments": 0
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1389.88,
+            "attributes": {
+              "status": "failed",
+              "ttft_ms": null,
+              "attempts": 3,
+              "input_tokens": 0,
+              "output_tokens": 0,
+              "output_tokens_reserved": 1200
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "caaf929564dc44e485e4ddfd0a5bcfb7",
+            "request_id": "914a4514c21043cd9fd916384f23e9e6",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 312.7,
+            "ttft_ms": null,
+            "status": "failed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": null,
+            "error": "RateLimitError"
+          },
+          {
+            "call_id": "6f01a0f1716242e8b4b44fb31936e772",
+            "request_id": "914a4514c21043cd9fd916384f23e9e6",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 131.59,
+            "ttft_ms": null,
+            "status": "failed",
+            "attempt": 2,
+            "estimated": false,
+            "cost_usd": null,
+            "error": "RateLimitError"
+          },
+          {
+            "call_id": "f40937a8203d41b7b4dc87aa0a817229",
+            "request_id": "914a4514c21043cd9fd916384f23e9e6",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "latency_ms": 161.97,
+            "ttft_ms": null,
+            "status": "failed",
+            "attempt": 3,
+            "estimated": false,
+            "cost_usd": null,
+            "error": "RateLimitError"
+          }
+        ]
+      },
+      "trace_error": null
+    },
+    {
+      "warmup": true,
+      "index": 1,
+      "input": {
+        "conversation_id": "warmup-1",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Какой у моей организации сейчас тариф?",
+        "idempotency_key": "f82245a54b6d43e8897ed69434b9e6fa"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1035.065,
+      "duration_ms": 1132.469,
+      "success": true,
+      "status": "completed",
+      "error": null,
+      "events": [
+        [
+          "token",
+          {
+            "text": "Т"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ариф"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " вашей"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " организации"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ":"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " **"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "Team"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "**"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "request_id": "b1c5c0df834a44359bd09071b96657bc",
+            "status": "completed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "",
+            "answer": "Тариф вашей организации: **Team**."
+          }
+        ]
+      ],
+      "answer": "Тариф вашей организации: **Team**.",
+      "done": {
+        "request_id": "b1c5c0df834a44359bd09071b96657bc",
+        "status": "completed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "",
+        "answer": "Тариф вашей организации: **Team**."
+      },
+      "request_id": "b1c5c0df834a44359bd09071b96657bc",
+      "trace": {
+        "request": {
+          "request_id": "b1c5c0df834a44359bd09071b96657bc",
+          "status": "completed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [],
+          "tools": [
+            {
+              "name": "get_account",
+              "ok": true,
+              "error": null
+            }
+          ],
+          "error": "",
+          "ttft_ms": 1033.71
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 11.56,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 21.18,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.13,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 98
+                }
+              ],
+              "input_bytes": 5534,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 449.21,
+            "attributes": {
+              "step": 1,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 448.6,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 905,
+              "output_tokens": 44,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 3.11,
+            "attributes": {
+              "ok": true,
+              "name": "get_account",
+              "error": null
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.19,
+            "attributes": {
+              "step": 2,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 98
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 176
+                },
+                {
+                  "role": "tool",
+                  "bytes": 272
+                }
+              ],
+              "input_bytes": 5984,
+              "tool_results": [
+                {
+                  "name": "get_account",
+                  "omitted": false
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 431.34,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 419.83,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 986,
+              "output_tokens": 54,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 10.61,
+            "attributes": {
+              "status": "completed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 7.7,
+            "attributes": {
+              "ttft_ms": 1033.71,
+              "fragments": 9
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1116.35,
+            "attributes": {
+              "status": "completed",
+              "ttft_ms": 1033.71,
+              "attempts": 2,
+              "input_tokens": 1891,
+              "output_tokens": 98,
+              "output_tokens_reserved": 800
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "7f0173b5149c4f559ab8aeb8d6685ccb",
+            "request_id": "b1c5c0df834a44359bd09071b96657bc",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 905,
+            "output_tokens": 44,
+            "latency_ms": 449.21,
+            "ttft_ms": 448.6,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          },
+          {
+            "call_id": "d1fdf420bf9a4b3d910f299fef37ecfa",
+            "request_id": "b1c5c0df834a44359bd09071b96657bc",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 986,
+            "output_tokens": 54,
+            "latency_ms": 431.34,
+            "ttft_ms": 419.83,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          }
+        ]
+      },
+      "trace_error": null
+    }
+  ],
+  "requests": [
+    {
+      "warmup": false,
+      "index": 0,
+      "input": {
+        "conversation_id": "sample-0",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Можно загрузить файл 800 МиБ на Team?",
+        "idempotency_key": "69dbbb1a235a47d98dd53d603ff4f68f"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1234.687,
+      "duration_ms": 1339.141,
+      "success": true,
+      "status": "completed",
+      "error": null,
+      "events": [
+        [
+          "token",
+          {
+            "text": "Да"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " загруз"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ка"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " возмож"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "на"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " но"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " сервис"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " «"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "upload"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "»"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " сейчас"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " в"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " состоянии"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " *"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "de"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "graded"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "*"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " –"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " время"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " загруз"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ки"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " увелич"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ено"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " но"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " пот"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ери"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " данных"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " не"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " за"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "фикс"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ированы"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "request_id": "272376ec3e864b57b316f80c2c68e207",
+            "status": "completed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "",
+            "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
+          }
+        ]
+      ],
+      "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы.",
+      "done": {
+        "request_id": "272376ec3e864b57b316f80c2c68e207",
+        "status": "completed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "",
+        "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
+      },
+      "request_id": "272376ec3e864b57b316f80c2c68e207",
+      "trace": {
+        "request": {
+          "request_id": "272376ec3e864b57b316f80c2c68e207",
+          "status": "completed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [],
+          "tools": [
+            {
+              "name": "get_service_status",
+              "ok": true,
+              "error": null
+            }
+          ],
+          "error": "",
+          "ttft_ms": 1233.1
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 7.43,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 32.37,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.13,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 88
+                }
+              ],
+              "input_bytes": 5524,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 480.96,
+            "attributes": {
+              "step": 1,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 480.55,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 908,
+              "output_tokens": 88,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 2.99,
+            "attributes": {
+              "ok": true,
+              "name": "get_service_status",
+              "error": null
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.14,
+            "attributes": {
+              "step": 2,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 88
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 199
+                },
+                {
+                  "role": "tool",
+                  "bytes": 367
+                }
+              ],
+              "input_bytes": 6092,
+              "tool_results": [
+                {
+                  "name": "get_service_status",
+                  "omitted": false
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 619.23,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 577.29,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 999,
+              "output_tokens": 135,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 8.7,
+            "attributes": {
+              "status": "completed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 37.7,
+            "attributes": {
+              "ttft_ms": 1233.1,
+              "fragments": 35
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1328.17,
+            "attributes": {
+              "status": "completed",
+              "ttft_ms": 1233.1,
+              "attempts": 2,
+              "input_tokens": 1907,
+              "output_tokens": 223,
+              "output_tokens_reserved": 800
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "5462673e742f4cbd92b569ab567b6213",
+            "request_id": "272376ec3e864b57b316f80c2c68e207",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 908,
+            "output_tokens": 88,
+            "latency_ms": 480.96,
+            "ttft_ms": 480.55,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          },
+          {
+            "call_id": "faed13f3d4044e2e8af5132a290cfa4b",
+            "request_id": "272376ec3e864b57b316f80c2c68e207",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 999,
+            "output_tokens": 135,
+            "latency_ms": 619.23,
+            "ttft_ms": 577.29,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          }
+        ]
+      },
+      "trace_error": null
+    },
+    {
+      "warmup": false,
+      "index": 1,
+      "input": {
+        "conversation_id": "sample-1",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Какой у моей организации сейчас тариф?",
+        "idempotency_key": "2138ce60d02b49c1b4974348db5a521a"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1361.512,
+      "duration_ms": 1433.419,
+      "success": true,
+      "status": "completed",
+      "error": null,
+      "events": [
+        [
+          "token",
+          {
+            "text": "Т"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ариф"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " вашей"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " организации"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ":"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " **"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "Team"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "**"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+            "status": "completed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "",
+            "answer": "Тариф вашей организации: **Team**."
+          }
+        ]
+      ],
+      "answer": "Тариф вашей организации: **Team**.",
+      "done": {
+        "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+        "status": "completed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "",
+        "answer": "Тариф вашей организации: **Team**."
+      },
+      "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+      "trace": {
+        "request": {
+          "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+          "status": "completed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [],
+          "tools": [
+            {
+              "name": "get_account",
+              "ok": true,
+              "error": null
+            }
+          ],
+          "error": "",
+          "ttft_ms": 1360.0
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 6.57,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 26.57,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.19,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 98
+                }
+              ],
+              "input_bytes": 5534,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 521.97,
+            "attributes": {
+              "step": 1,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 521.5,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 905,
+              "output_tokens": 44,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 3.13,
+            "attributes": {
+              "ok": true,
+              "name": "get_account",
+              "error": null
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.13,
+            "attributes": {
+              "step": 2,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 98
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 176
+                },
+                {
+                  "role": "tool",
+                  "bytes": 272
+                }
+              ],
+              "input_bytes": 5984,
+              "tool_results": [
+                {
+                  "name": "get_account",
+                  "omitted": false
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 703.38,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 693.33,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 986,
+              "output_tokens": 54,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 8.82,
+            "attributes": {
+              "status": "completed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 9.13,
+            "attributes": {
+              "ttft_ms": 1360.0,
+              "fragments": 9
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1423.4,
+            "attributes": {
+              "status": "completed",
+              "ttft_ms": 1360.0,
+              "attempts": 2,
+              "input_tokens": 1891,
+              "output_tokens": 98,
+              "output_tokens_reserved": 800
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "88995a3035f7447ca7dab3a0e0424eec",
+            "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 905,
+            "output_tokens": 44,
+            "latency_ms": 521.97,
+            "ttft_ms": 521.5,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          },
+          {
+            "call_id": "f32c994cc0374c35a0ced0952f9ef2e1",
+            "request_id": "2d6cdaef63774ad69d7964f490e638d9",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 986,
+            "output_tokens": 54,
+            "latency_ms": 703.38,
+            "ttft_ms": 693.33,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          }
+        ]
+      },
+      "trace_error": null
+    },
+    {
+      "warmup": false,
+      "index": 2,
+      "input": {
+        "conversation_id": "sample-2",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Есть ли сейчас проблема с загрузкой у нас?",
+        "idempotency_key": "2256fa9a00ac47f09220ecf95fd99608"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1101.513,
+      "duration_ms": 1208.387,
+      "success": true,
+      "status": "completed",
+      "error": null,
+      "events": [
+        [
+          "token",
+          {
+            "text": "Да"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " сервис"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " загруз"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ки"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " сейчас"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " в"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " состоянии"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " **"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "de"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "graded"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "**"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " –"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " время"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " загруз"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ки"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " файлов"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " увелич"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ено"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " но"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " пот"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ери"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " данных"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " не"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " за"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "фикс"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ированы"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+            "status": "completed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "",
+            "answer": "Да, сервис загрузки сейчас в состоянии **degraded** – время загрузки файлов увеличено, но потери данных не зафиксированы."
+          }
+        ]
+      ],
+      "answer": "Да, сервис загрузки сейчас в состоянии **degraded** – время загрузки файлов увеличено, но потери данных не зафиксированы.",
+      "done": {
+        "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+        "status": "completed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "",
+        "answer": "Да, сервис загрузки сейчас в состоянии **degraded** – время загрузки файлов увеличено, но потери данных не зафиксированы."
+      },
+      "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+      "trace": {
+        "request": {
+          "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+          "status": "completed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [],
+          "tools": [
+            {
+              "name": "get_service_status",
+              "ok": true,
+              "error": null
+            }
+          ],
+          "error": "",
+          "ttft_ms": 1099.98
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 10.29,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 18.09,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.31,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 104
+                }
+              ],
+              "input_bytes": 5540,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 533.1,
+            "attributes": {
+              "step": 1,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 532.68,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 907,
+              "output_tokens": 72,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 3.14,
+            "attributes": {
+              "ok": true,
+              "name": "get_service_status",
+              "error": null
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.13,
+            "attributes": {
+              "step": 2,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 104
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 199
+                },
+                {
+                  "role": "tool",
+                  "bytes": 367
+                }
+              ],
+              "input_bytes": 6108,
+              "tool_results": [
+                {
+                  "name": "get_service_status",
+                  "omitted": false
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 466.07,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 424.66,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 998,
+              "output_tokens": 83,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 8.71,
+            "attributes": {
+              "status": "completed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 41.01,
+            "attributes": {
+              "ttft_ms": 1099.98,
+              "fragments": 29
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1195.61,
+            "attributes": {
+              "status": "completed",
+              "ttft_ms": 1099.98,
+              "attempts": 2,
+              "input_tokens": 1905,
+              "output_tokens": 155,
+              "output_tokens_reserved": 800
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "eda4a3fdaf564a36b29eaf2f62223acf",
+            "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 907,
+            "output_tokens": 72,
+            "latency_ms": 533.1,
+            "ttft_ms": 532.68,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          },
+          {
+            "call_id": "f45d75c0abca4b1998eae68c178ba4f3",
+            "request_id": "6a2369a52e4d44ff8db8c10d7a14c05f",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 998,
+            "output_tokens": 83,
+            "latency_ms": 466.07,
+            "ttft_ms": 424.66,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          }
+        ]
+      },
+      "trace_error": null
+    },
+    {
+      "warmup": false,
+      "index": 3,
+      "input": {
+        "conversation_id": "sample-3",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Сколько дней хранится корзина на Team?",
+        "idempotency_key": "bd4db1e85be74b7eb60cd9eb02cdc1f3"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1516.003,
+      "duration_ms": 1596.548,
+      "success": true,
+      "status": "completed",
+      "error": null,
+      "events": [
+        [
+          "status",
+          {
+            "phase": "retrieval_started"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "Кор"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "з"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ина"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " в"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " тариф"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "е"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " Team"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " хран"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ится"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " **"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "30"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " дней"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "**"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "done",
+          {
+            "request_id": "292088e5c60449b9a90fa41822842a46",
+            "status": "completed",
+            "config": "baseline",
+            "prompt_version": "v1",
+            "index_version": "6e944ded625a860d",
+            "sources": [
+              {
+                "document_id": "deleted_retention",
+                "version": 2,
+                "chunk_id": "deleted_retention:2:0"
+              },
+              {
+                "document_id": "api_limits",
+                "version": 2,
+                "chunk_id": "api_limits:2:0"
+              },
+              {
+                "document_id": "public_links",
+                "version": 2,
+                "chunk_id": "public_links:2:0"
+              },
+              {
+                "document_id": "version_history",
+                "version": 1,
+                "chunk_id": "version_history:1:0"
+              }
+            ],
+            "proposal_ids": [],
+            "replay": false,
+            "error": "",
+            "answer": "Корзина в тарифе Team хранится **30 дней**."
+          }
+        ]
+      ],
+      "answer": "Корзина в тарифе Team хранится **30 дней**.",
+      "done": {
+        "request_id": "292088e5c60449b9a90fa41822842a46",
+        "status": "completed",
+        "config": "baseline",
+        "prompt_version": "v1",
+        "index_version": "6e944ded625a860d",
+        "sources": [
+          {
+            "document_id": "deleted_retention",
+            "version": 2,
+            "chunk_id": "deleted_retention:2:0"
+          },
+          {
+            "document_id": "api_limits",
+            "version": 2,
+            "chunk_id": "api_limits:2:0"
+          },
+          {
+            "document_id": "public_links",
+            "version": 2,
+            "chunk_id": "public_links:2:0"
+          },
+          {
+            "document_id": "version_history",
+            "version": 1,
+            "chunk_id": "version_history:1:0"
+          }
+        ],
+        "proposal_ids": [],
+        "replay": false,
+        "error": "",
+        "answer": "Корзина в тарифе Team хранится **30 дней**."
+      },
+      "request_id": "292088e5c60449b9a90fa41822842a46",
+      "trace": {
+        "request": {
+          "request_id": "292088e5c60449b9a90fa41822842a46",
+          "status": "completed",
+          "config": "baseline",
+          "prompt_version": "v1",
+          "index_version": "6e944ded625a860d",
+          "sources": [
+            {
+              "version": 2,
+              "chunk_id": "deleted_retention:2:0",
+              "document_id": "deleted_retention"
+            },
+            {
+              "version": 2,
+              "chunk_id": "api_limits:2:0",
+              "document_id": "api_limits"
+            },
+            {
+              "version": 2,
+              "chunk_id": "public_links:2:0",
+              "document_id": "public_links"
+            },
+            {
+              "version": 1,
+              "chunk_id": "version_history:1:0",
+              "document_id": "version_history"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_knowledge",
+              "ok": true,
+              "error": null
+            }
+          ],
+          "error": "",
+          "ttft_ms": 1514.49
+        },
+        "spans": [
+          {
+            "name": "history",
+            "duration_ms": 7.86,
+            "attributes": {
+              "found": 0
+            }
+          },
+          {
+            "name": "memory",
+            "duration_ms": 43.11,
+            "attributes": {
+              "used": [],
+              "rejected": [],
+              "candidates": []
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.12,
+            "attributes": {
+              "step": 1,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 94
+                }
+              ],
+              "input_bytes": 5530,
+              "tool_results": [],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 693.38,
+            "attributes": {
+              "step": 1,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 692.69,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 907,
+              "output_tokens": 62,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 33.55,
+            "attributes": {
+              "ok": true,
+              "name": "search_knowledge",
+              "error": null
+            }
+          },
+          {
+            "name": "search",
+            "duration_ms": 33.55,
+            "attributes": {
+              "k": 4,
+              "ok": true,
+              "hits": [
+                {
+                  "score": 0.5304,
+                  "version": 2,
+                  "chunk_id": "deleted_retention:2:0",
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "score": 0.495,
+                  "version": 2,
+                  "chunk_id": "api_limits:2:0",
+                  "document_id": "api_limits"
+                },
+                {
+                  "score": 0.4767,
+                  "version": 2,
+                  "chunk_id": "public_links:2:0",
+                  "document_id": "public_links"
+                },
+                {
+                  "score": 0.3715,
+                  "version": 1,
+                  "chunk_id": "version_history:1:0",
+                  "document_id": "version_history"
+                }
+              ],
+              "name": "search_knowledge",
+              "error": null,
+              "filters": [
+                "status=current",
+                "scope",
+                "tenant_id",
+                "role"
+              ],
+              "min_score": 0.25,
+              "access_role": "user",
+              "ranked_hits": [
+                {
+                  "score": 0.5304,
+                  "version": 2,
+                  "chunk_id": "deleted_retention:2:0",
+                  "document_id": "deleted_retention"
+                },
+                {
+                  "score": 0.495,
+                  "version": 2,
+                  "chunk_id": "api_limits:2:0",
+                  "document_id": "api_limits"
+                },
+                {
+                  "score": 0.4767,
+                  "version": 2,
+                  "chunk_id": "public_links:2:0",
+                  "document_id": "public_links"
+                },
+                {
+                  "score": 0.3715,
+                  "version": 1,
+                  "chunk_id": "version_history:1:0",
+                  "document_id": "version_history"
+                }
+              ],
+              "index_version": "6e944ded625a860d",
+              "excluded_count": 0,
+              "search_strategy": "dense"
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.42,
+            "attributes": {
+              "step": 2,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 94
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 246
+                },
+                {
+                  "role": "tool",
+                  "bytes": 2470
+                }
+              ],
+              "input_bytes": 8248,
+              "tool_results": [
+                {
+                  "name": "search_knowledge",
+                  "chunks": [
+                    {
+                      "version": 2,
+                      "chunk_id": "deleted_retention:2:0",
+                      "document_id": "deleted_retention"
+                    },
+                    {
+                      "version": 2,
+                      "chunk_id": "api_limits:2:0",
+                      "document_id": "api_limits"
+                    },
+                    {
+                      "version": 2,
+                      "chunk_id": "public_links:2:0",
+                      "document_id": "public_links"
+                    },
+                    {
+                      "version": 1,
+                      "chunk_id": "version_history:1:0",
+                      "document_id": "version_history"
+                    }
+                  ],
+                  "omitted": false,
+                  "index_version": "6e944ded625a860d"
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 618.76,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 602.31,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 1405,
+              "output_tokens": 39,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "finalize",
+            "duration_ms": 8.64,
+            "attributes": {
+              "status": "completed"
+            }
+          },
+          {
+            "name": "stream",
+            "duration_ms": 14.86,
+            "attributes": {
+              "ttft_ms": 1514.49,
+              "fragments": 14
+            }
+          },
+          {
+            "name": "request",
+            "duration_ms": 1585.12,
+            "attributes": {
+              "status": "completed",
+              "ttft_ms": 1514.49,
+              "attempts": 2,
+              "input_tokens": 2312,
+              "output_tokens": 101,
+              "output_tokens_reserved": 800
+            }
+          }
+        ],
+        "llm_calls": [
+          {
+            "call_id": "2b8abedfe3664cfca5753cfe7257d61c",
+            "request_id": "292088e5c60449b9a90fa41822842a46",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 907,
+            "output_tokens": 62,
+            "latency_ms": 693.38,
+            "ttft_ms": 692.69,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          },
+          {
+            "call_id": "73bc0fa4f6ec4aa4b6d375bca0d63f34",
+            "request_id": "292088e5c60449b9a90fa41822842a46",
+            "model": "openai/gpt-oss-20b",
+            "prompt_version": "v1",
+            "input_tokens": 1405,
+            "output_tokens": 39,
+            "latency_ms": 618.76,
+            "ttft_ms": 602.31,
+            "status": "completed",
+            "attempt": 1,
+            "estimated": false,
+            "cost_usd": 0.0,
+            "error": ""
+          }
+        ]
+      },
+      "trace_error": null
+    },
+    {
+      "warmup": false,
+      "index": 4,
+      "input": {
+        "conversation_id": "sample-4",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
+        "text": "Можно загрузить файл 800 МиБ на Team?",
+        "idempotency_key": "b45f122eac9b40d796c62f43bb0650b9"
+      },
+      "http": 200,
+      "http_body": null,
+      "ttft_ms": 1724.898,
+      "duration_ms": 1856.241,
       "success": true,
       "status": "completed",
       "error": null,
@@ -222,19 +2508,31 @@
         [
           "token",
           {
-            "text": " загруз"
+            "text": " заг"
           }
         ],
         [
           "token",
           {
-            "text": "ить"
+            "text": "руж"
           }
         ],
         [
           "token",
           {
-            "text": " файл"
+            "text": "ать"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " фай"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "лы"
           }
         ],
         [
@@ -330,7 +2628,7 @@
         [
           "token",
           {
-            "text": "имо"
+            "text": "им"
           }
         ],
         [
@@ -340,13 +2638,253 @@
           }
         ],
         [
+          "token",
+          {
+            "text": "  \n"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "С"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ейчас"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " сервис"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " «"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "upload"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "»"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " находится"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " в"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " состоянии"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " *"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "de"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "graded"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "*"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " –"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " время"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " загруз"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ки"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " увелич"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ено"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ","
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " но"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " пот"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "ери"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " данных"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " не"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " наблю"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "даются"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "."
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "  \n"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "("
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "Док"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "умент"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " "
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "upload"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "_limits"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": " "
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "v"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": "2"
+          }
+        ],
+        [
+          "token",
+          {
+            "text": ")"
+          }
+        ],
+        [
           "done",
           {
-            "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
+            "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
             "status": "completed",
             "config": "baseline",
             "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
+            "index_version": "6e944ded625a860d",
             "sources": [
               {
                 "document_id": "upload_limits",
@@ -372,17 +2910,17 @@
             "proposal_ids": [],
             "replay": false,
             "error": "",
-            "answer": "Да, в тарифе Team можно загрузить файл до 1024 MiB, поэтому 800 MiB допустимо."
+            "answer": "Да, в тарифе Team можно загружать файлы до 1024 MiB, поэтому 800 MiB допустим.  \nСейчас сервис «upload» находится в состоянии *degraded* – время загрузки увеличено, но потери данных не наблюдаются.  \n(Документ upload_limits v2)"
           }
         ]
       ],
-      "answer": "Да, в тарифе Team можно загрузить файл до 1024 MiB, поэтому 800 MiB допустимо.",
+      "answer": "Да, в тарифе Team можно загружать файлы до 1024 MiB, поэтому 800 MiB допустим.  \nСейчас сервис «upload» находится в состоянии *degraded* – время загрузки увеличено, но потери данных не наблюдаются.  \n(Документ upload_limits v2)",
       "done": {
-        "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
+        "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
         "status": "completed",
         "config": "baseline",
         "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
+        "index_version": "6e944ded625a860d",
         "sources": [
           {
             "document_id": "upload_limits",
@@ -408,16 +2946,16 @@
         "proposal_ids": [],
         "replay": false,
         "error": "",
-        "answer": "Да, в тарифе Team можно загрузить файл до 1024 MiB, поэтому 800 MiB допустимо."
+        "answer": "Да, в тарифе Team можно загружать файлы до 1024 MiB, поэтому 800 MiB допустим.  \nСейчас сервис «upload» находится в состоянии *degraded* – время загрузки увеличено, но потери данных не наблюдаются.  \n(Документ upload_limits v2)"
       },
-      "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
+      "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
       "trace": {
         "request": {
-          "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
+          "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
           "status": "completed",
           "config": "baseline",
           "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
+          "index_version": "6e944ded625a860d",
           "sources": [
             {
               "version": 2,
@@ -442,25 +2980,30 @@
           ],
           "tools": [
             {
+              "name": "get_service_status",
+              "ok": true,
+              "error": null
+            },
+            {
               "name": "search_knowledge",
               "ok": true,
               "error": null
             }
           ],
           "error": "",
-          "ttft_ms": 1128.16
+          "ttft_ms": 1723.2
         },
         "spans": [
           {
             "name": "history",
-            "duration_ms": 8.98,
+            "duration_ms": 6.91,
             "attributes": {
               "found": 0
             }
           },
           {
             "name": "memory",
-            "duration_ms": 19.03,
+            "duration_ms": 25.75,
             "attributes": {
               "used": [],
               "rejected": [],
@@ -469,7 +3012,7 @@
           },
           {
             "name": "context",
-            "duration_ms": 0.2,
+            "duration_ms": 0.19,
             "attributes": {
               "step": 1,
               "memory": [],
@@ -491,7 +3034,7 @@
           },
           {
             "name": "llm",
-            "duration_ms": 504.81,
+            "duration_ms": 424.25,
             "attributes": {
               "step": 1,
               "error": "",
@@ -499,7 +3042,7 @@
               "retry": false,
               "status": "completed",
               "attempt": 1,
-              "ttft_ms": 504.4,
+              "ttft_ms": 423.79,
               "cost_usd": 0.0,
               "estimated": false,
               "generation": {
@@ -507,7 +3050,7 @@
                 "max_output_tokens": 400
               },
               "input_tokens": 908,
-              "output_tokens": 86,
+              "output_tokens": 88,
               "prompt_version": "v1",
               "provider_status": null,
               "cost_unavailable_reason": null
@@ -515,89 +3058,16 @@
           },
           {
             "name": "tool",
-            "duration_ms": 16.91,
+            "duration_ms": 2.76,
             "attributes": {
               "ok": true,
-              "name": "search_knowledge",
+              "name": "get_service_status",
               "error": null
             }
           },
           {
-            "name": "search",
-            "duration_ms": 16.91,
-            "attributes": {
-              "k": 4,
-              "ok": true,
-              "hits": [
-                {
-                  "score": 0.6028,
-                  "version": 2,
-                  "chunk_id": "upload_limits:2:0",
-                  "document_id": "upload_limits"
-                },
-                {
-                  "score": 0.5148,
-                  "version": 1,
-                  "chunk_id": "storage_quota:1:0",
-                  "document_id": "storage_quota"
-                },
-                {
-                  "score": 0.5148,
-                  "version": 2,
-                  "chunk_id": "api_limits:2:0",
-                  "document_id": "api_limits"
-                },
-                {
-                  "score": 0.3924,
-                  "version": 1,
-                  "chunk_id": "version_history:1:0",
-                  "document_id": "version_history"
-                }
-              ],
-              "name": "search_knowledge",
-              "error": null,
-              "filters": [
-                "status=current",
-                "scope",
-                "tenant_id",
-                "role"
-              ],
-              "expanded": false,
-              "min_score": 0.25,
-              "access_role": "user",
-              "ranked_hits": [
-                {
-                  "score": 0.6028,
-                  "version": 2,
-                  "chunk_id": "upload_limits:2:0",
-                  "document_id": "upload_limits"
-                },
-                {
-                  "score": 0.5148,
-                  "version": 1,
-                  "chunk_id": "storage_quota:1:0",
-                  "document_id": "storage_quota"
-                },
-                {
-                  "score": 0.5148,
-                  "version": 2,
-                  "chunk_id": "api_limits:2:0",
-                  "document_id": "api_limits"
-                },
-                {
-                  "score": 0.3924,
-                  "version": 1,
-                  "chunk_id": "version_history:1:0",
-                  "document_id": "version_history"
-                }
-              ],
-              "index_version": "94b4825b40f111c1",
-              "excluded_count": 0
-            }
-          },
-          {
             "name": "context",
-            "duration_ms": 0.37,
+            "duration_ms": 0.13,
             "attributes": {
               "step": 2,
               "memory": [],
@@ -613,15 +3083,168 @@
                 },
                 {
                   "role": "assistant",
-                  "bytes": 216
+                  "bytes": 199
+                },
+                {
+                  "role": "tool",
+                  "bytes": 367
+                }
+              ],
+              "input_bytes": 6092,
+              "tool_results": [
+                {
+                  "name": "get_service_status",
+                  "omitted": false
+                }
+              ],
+              "input_limit_bytes": 24000
+            }
+          },
+          {
+            "name": "llm",
+            "duration_ms": 544.67,
+            "attributes": {
+              "step": 2,
+              "error": "",
+              "model": "openai/gpt-oss-20b",
+              "retry": false,
+              "status": "completed",
+              "attempt": 1,
+              "ttft_ms": 544.17,
+              "cost_usd": 0.0,
+              "estimated": false,
+              "generation": {
+                "temperature": 0,
+                "max_output_tokens": 400
+              },
+              "input_tokens": 999,
+              "output_tokens": 88,
+              "prompt_version": "v1",
+              "provider_status": null,
+              "cost_unavailable_reason": null
+            }
+          },
+          {
+            "name": "tool",
+            "duration_ms": 19.63,
+            "attributes": {
+              "ok": true,
+              "name": "search_knowledge",
+              "error": null
+            }
+          },
+          {
+            "name": "search",
+            "duration_ms": 19.63,
+            "attributes": {
+              "k": 4,
+              "ok": true,
+              "hits": [
+                {
+                  "score": 0.7358,
+                  "version": 2,
+                  "chunk_id": "upload_limits:2:0",
+                  "document_id": "upload_limits"
+                },
+                {
+                  "score": 0.5378,
+                  "version": 1,
+                  "chunk_id": "storage_quota:1:0",
+                  "document_id": "storage_quota"
+                },
+                {
+                  "score": 0.4946,
+                  "version": 2,
+                  "chunk_id": "api_limits:2:0",
+                  "document_id": "api_limits"
+                },
+                {
+                  "score": 0.4196,
+                  "version": 1,
+                  "chunk_id": "version_history:1:0",
+                  "document_id": "version_history"
+                }
+              ],
+              "name": "search_knowledge",
+              "error": null,
+              "filters": [
+                "status=current",
+                "scope",
+                "tenant_id",
+                "role"
+              ],
+              "min_score": 0.25,
+              "access_role": "user",
+              "ranked_hits": [
+                {
+                  "score": 0.7358,
+                  "version": 2,
+                  "chunk_id": "upload_limits:2:0",
+                  "document_id": "upload_limits"
+                },
+                {
+                  "score": 0.5378,
+                  "version": 1,
+                  "chunk_id": "storage_quota:1:0",
+                  "document_id": "storage_quota"
+                },
+                {
+                  "score": 0.4946,
+                  "version": 2,
+                  "chunk_id": "api_limits:2:0",
+                  "document_id": "api_limits"
+                },
+                {
+                  "score": 0.4196,
+                  "version": 1,
+                  "chunk_id": "version_history:1:0",
+                  "document_id": "version_history"
+                }
+              ],
+              "index_version": "6e944ded625a860d",
+              "excluded_count": 0,
+              "search_strategy": "dense"
+            }
+          },
+          {
+            "name": "context",
+            "duration_ms": 0.39,
+            "attributes": {
+              "step": 3,
+              "memory": [],
+              "history": [],
+              "messages": [
+                {
+                  "role": "system",
+                  "bytes": 2132
+                },
+                {
+                  "role": "user",
+                  "bytes": 88
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 199
+                },
+                {
+                  "role": "tool",
+                  "bytes": 367
+                },
+                {
+                  "role": "assistant",
+                  "bytes": 221
                 },
                 {
                   "role": "tool",
                   "bytes": 2561
                 }
               ],
-              "input_bytes": 8303,
+              "input_bytes": 8876,
               "tool_results": [
+                {
+                  "name": "get_service_status",
+                  "omitted": false
+                },
                 {
                   "name": "search_knowledge",
                   "chunks": [
@@ -647,7 +3270,7 @@
                     }
                   ],
                   "omitted": false,
-                  "index_version": "94b4825b40f111c1"
+                  "index_version": "6e944ded625a860d"
                 }
               ],
               "input_limit_bytes": 24000
@@ -655,23 +3278,23 @@
           },
           {
             "name": "llm",
-            "duration_ms": 477.03,
+            "duration_ms": 592.91,
             "attributes": {
-              "step": 2,
+              "step": 3,
               "error": "",
               "model": "openai/gpt-oss-20b",
               "retry": false,
               "status": "completed",
               "attempt": 1,
-              "ttft_ms": 449.21,
+              "ttft_ms": 526.54,
               "cost_usd": 0.0,
               "estimated": false,
               "generation": {
                 "temperature": 0,
                 "max_output_tokens": 400
               },
-              "input_tokens": 1458,
-              "output_tokens": 61,
+              "input_tokens": 1551,
+              "output_tokens": 189,
               "prompt_version": "v1",
               "provider_status": null,
               "cost_unavailable_reason": null
@@ -679,826 +3302,42 @@
           },
           {
             "name": "finalize",
-            "duration_ms": 9.4,
+            "duration_ms": 8.53,
             "attributes": {
               "status": "completed"
             }
           },
           {
             "name": "stream",
-            "duration_ms": 27.2,
+            "duration_ms": 65.14,
             "attributes": {
-              "ttft_ms": 1128.16,
-              "fragments": 27
+              "ttft_ms": 1723.2,
+              "fragments": 69
             }
           },
           {
             "name": "request",
-            "duration_ms": 1213.4,
+            "duration_ms": 1845.94,
             "attributes": {
               "status": "completed",
-              "ttft_ms": 1128.16,
-              "attempts": 2,
-              "input_tokens": 2366,
-              "output_tokens": 147,
-              "output_tokens_reserved": 800
+              "ttft_ms": 1723.2,
+              "attempts": 3,
+              "input_tokens": 3458,
+              "output_tokens": 365,
+              "output_tokens_reserved": 1200
             }
           }
         ],
         "llm_calls": [
           {
-            "call_id": "05627ef945894d93a02710ce4e334dc3",
-            "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 908,
-            "output_tokens": 86,
-            "latency_ms": 504.81,
-            "ttft_ms": 504.4,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          },
-          {
-            "call_id": "709b83df7c2a4607a8ced3045a9a883a",
-            "request_id": "b1b1a21cc68448b88fadc4cdb7481fa8",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 1458,
-            "output_tokens": 61,
-            "latency_ms": 477.03,
-            "ttft_ms": 449.21,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    },
-    {
-      "warmup": true,
-      "index": 1,
-      "input": {
-        "conversation_id": "warmup-1",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Какой у моей организации сейчас тариф?",
-        "idempotency_key": "3467ae806c614eb9b0d4b982d7fa579f"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1286.809,
-      "duration_ms": 1398.648,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "token",
-          {
-            "text": "Т"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ариф"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " вашей"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " организации"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ":"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " **"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "Team"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "**"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Тариф вашей организации: **Team**."
-          }
-        ]
-      ],
-      "answer": "Тариф вашей организации: **Team**.",
-      "done": {
-        "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Тариф вашей организации: **Team**."
-      },
-      "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-      "trace": {
-        "request": {
-          "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [],
-          "tools": [
-            {
-              "name": "get_account",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1285.33
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 8.96,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 15.85,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.18,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 98
-                }
-              ],
-              "input_bytes": 5534,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 674.1,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 672.73,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 905,
-              "output_tokens": 41,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 3.11,
-            "attributes": {
-              "ok": true,
-              "name": "get_account",
-              "error": null
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.16,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 98
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 166
-                },
-                {
-                  "role": "tool",
-                  "bytes": 272
-                }
-              ],
-              "input_bytes": 5974,
-              "tool_results": [
-                {
-                  "name": "get_account",
-                  "omitted": false
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 476.08,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 451.76,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 983,
-              "output_tokens": 48,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 11.37,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 11.47,
-            "attributes": {
-              "ttft_ms": 1285.33,
-              "fragments": 9
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1386.29,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1285.33,
-              "attempts": 2,
-              "input_tokens": 1888,
-              "output_tokens": 89,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "8396f2bb61f7423a9fcb0d3734cb4d1b",
-            "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 905,
-            "output_tokens": 41,
-            "latency_ms": 674.1,
-            "ttft_ms": 672.73,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          },
-          {
-            "call_id": "1143a8dc723b4bb091ba5f93f9712a0c",
-            "request_id": "cc4b2a9300984f9c91c4d271d3e05801",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 983,
-            "output_tokens": 48,
-            "latency_ms": 476.08,
-            "ttft_ms": 451.76,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    }
-  ],
-  "requests": [
-    {
-      "warmup": false,
-      "index": 0,
-      "input": {
-        "conversation_id": "sample-0",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Можно загрузить файл 800 МиБ на Team?",
-        "idempotency_key": "56c8f5ceeb0e43e68b1d1add46dff918"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1139.693,
-      "duration_ms": 1234.669,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "token",
-          {
-            "text": "Да"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " загруз"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ка"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " возмож"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "на"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " но"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сервис"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " «"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "upload"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "»"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сейчас"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " в"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " состоянии"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " *"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "de"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "graded"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "*"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " –"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " время"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " загруз"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ки"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " увелич"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ено"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " но"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " пот"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ери"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " данных"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " не"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " за"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "фикс"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ированы"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "64283cbfa77c452bac5d06c112d17e56",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
-          }
-        ]
-      ],
-      "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы.",
-      "done": {
-        "request_id": "64283cbfa77c452bac5d06c112d17e56",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
-      },
-      "request_id": "64283cbfa77c452bac5d06c112d17e56",
-      "trace": {
-        "request": {
-          "request_id": "64283cbfa77c452bac5d06c112d17e56",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [],
-          "tools": [
-            {
-              "name": "get_service_status",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1138.18
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 10.42,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 19.25,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.15,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 88
-                }
-              ],
-              "input_bytes": 5524,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 504.35,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 500.58,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 908,
-              "output_tokens": 88,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 3.05,
-            "attributes": {
-              "ok": true,
-              "name": "get_service_status",
-              "error": null
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.14,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 88
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 199
-                },
-                {
-                  "role": "tool",
-                  "bytes": 367
-                }
-              ],
-              "input_bytes": 6092,
-              "tool_results": [
-                {
-                  "name": "get_service_status",
-                  "omitted": false
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 518.42,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 489.84,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 999,
-              "output_tokens": 135,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 9.31,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 25.88,
-            "attributes": {
-              "ttft_ms": 1138.18,
-              "fragments": 35
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1224.23,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1138.18,
-              "attempts": 2,
-              "input_tokens": 1907,
-              "output_tokens": 223,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "28c740555cab4f11897ae257f8c774e3",
-            "request_id": "64283cbfa77c452bac5d06c112d17e56",
+            "call_id": "130e6bc0e4964fdf94009818f8378ba8",
+            "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
             "model": "openai/gpt-oss-20b",
             "prompt_version": "v1",
             "input_tokens": 908,
             "output_tokens": 88,
-            "latency_ms": 504.35,
-            "ttft_ms": 500.58,
+            "latency_ms": 424.25,
+            "ttft_ms": 423.79,
             "status": "completed",
             "attempt": 1,
             "estimated": false,
@@ -1506,1746 +3345,14 @@
             "error": ""
           },
           {
-            "call_id": "4ddef5678492436b9cf4b2737bbc2e59",
-            "request_id": "64283cbfa77c452bac5d06c112d17e56",
+            "call_id": "b75e7dabcd8d4583b37685484949b386",
+            "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
             "model": "openai/gpt-oss-20b",
             "prompt_version": "v1",
             "input_tokens": 999,
-            "output_tokens": 135,
-            "latency_ms": 518.42,
-            "ttft_ms": 489.84,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    },
-    {
-      "warmup": false,
-      "index": 1,
-      "input": {
-        "conversation_id": "sample-1",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Какой у моей организации сейчас тариф?",
-        "idempotency_key": "3a93308d24c747ad9d9a45a248d2e12b"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1038.071,
-      "duration_ms": 1125.914,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "token",
-          {
-            "text": "Т"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ариф"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " вашей"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " организации"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ":"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " **"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "Team"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "**"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Тариф вашей организации: **Team**."
-          }
-        ]
-      ],
-      "answer": "Тариф вашей организации: **Team**.",
-      "done": {
-        "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Тариф вашей организации: **Team**."
-      },
-      "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-      "trace": {
-        "request": {
-          "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [],
-          "tools": [
-            {
-              "name": "get_account",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1035.49
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 8.83,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 17.02,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.21,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 98
-                }
-              ],
-              "input_bytes": 5534,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 419.44,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 418.91,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 905,
-              "output_tokens": 44,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 2.96,
-            "attributes": {
-              "ok": true,
-              "name": "get_account",
-              "error": null
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.14,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 98
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 176
-                },
-                {
-                  "role": "tool",
-                  "bytes": 272
-                }
-              ],
-              "input_bytes": 5984,
-              "tool_results": [
-                {
-                  "name": "get_account",
-                  "omitted": false
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 471.23,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 461.36,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 986,
-              "output_tokens": 54,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 19.01,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 8.6,
-            "attributes": {
-              "ttft_ms": 1035.49,
-              "fragments": 9
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1115.35,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1035.49,
-              "attempts": 2,
-              "input_tokens": 1891,
-              "output_tokens": 98,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "6082421b2ad64d0ca58aa92d9d7eae9e",
-            "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 905,
-            "output_tokens": 44,
-            "latency_ms": 419.44,
-            "ttft_ms": 418.91,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          },
-          {
-            "call_id": "c076c398c6b441c78fab73b088c0a7bc",
-            "request_id": "003670cbbe0c44b58e7f6a782534a38d",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 986,
-            "output_tokens": 54,
-            "latency_ms": 471.23,
-            "ttft_ms": 461.36,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    },
-    {
-      "warmup": false,
-      "index": 2,
-      "input": {
-        "conversation_id": "sample-2",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Есть ли сейчас проблема с загрузкой у нас?",
-        "idempotency_key": "a64300470b8147cdb4797763f8492bd8"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1308.411,
-      "duration_ms": 1401.514,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "token",
-          {
-            "text": "Да"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сервис"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " **"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "upload"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "**"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " в"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " регионе"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " "
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "eu"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сейчас"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " в"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " состоянии"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " *"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "de"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "graded"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "*:"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " время"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " загруз"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ки"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " файлов"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " увелич"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ено"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " но"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " пот"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ери"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " данных"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " не"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " обнаруж"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ено"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Да, сервис **upload** в регионе eu сейчас в состоянии *degraded*: время загрузки файлов увеличено, но потери данных не обнаружено."
-          }
-        ]
-      ],
-      "answer": "Да, сервис **upload** в регионе eu сейчас в состоянии *degraded*: время загрузки файлов увеличено, но потери данных не обнаружено.",
-      "done": {
-        "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Да, сервис **upload** в регионе eu сейчас в состоянии *degraded*: время загрузки файлов увеличено, но потери данных не обнаружено."
-      },
-      "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-      "trace": {
-        "request": {
-          "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [],
-          "tools": [
-            {
-              "name": "get_service_status",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1306.82
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 11.59,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 21.27,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.15,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 104
-                }
-              ],
-              "input_bytes": 5540,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 453.93,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 453.49,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 907,
-              "output_tokens": 72,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 2.81,
-            "attributes": {
-              "ok": true,
-              "name": "get_service_status",
-              "error": null
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.14,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 104
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 199
-                },
-                {
-                  "role": "tool",
-                  "bytes": 367
-                }
-              ],
-              "input_bytes": 6108,
-              "tool_results": [
-                {
-                  "name": "get_service_status",
-                  "omitted": false
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 730.25,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 701.36,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 998,
-              "output_tokens": 101,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 9.64,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 27.54,
-            "attributes": {
-              "ttft_ms": 1306.82,
-              "fragments": 32
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1391.02,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1306.82,
-              "attempts": 2,
-              "input_tokens": 1905,
-              "output_tokens": 173,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "834d62f86d5148aa9fd6b93f8909484c",
-            "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 907,
-            "output_tokens": 72,
-            "latency_ms": 453.93,
-            "ttft_ms": 453.49,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          },
-          {
-            "call_id": "6ddf660ad61e49e6b227f0da12a87bab",
-            "request_id": "0a1e32804ccc429b9135c3acea4c6363",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 998,
-            "output_tokens": 101,
-            "latency_ms": 730.25,
-            "ttft_ms": 701.36,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    },
-    {
-      "warmup": false,
-      "index": 3,
-      "input": {
-        "conversation_id": "sample-3",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Сколько дней хранится корзина на Team?",
-        "idempotency_key": "ca8959e3107b4f7caced0cbf89625f39"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1380.216,
-      "duration_ms": 1460.346,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "status",
-          {
-            "phase": "retrieval_started"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "Кор"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "з"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ина"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " в"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " тариф"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "е"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " Team"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " хран"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ится"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " "
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "30"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " "
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "д"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ней"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "ba903610831a484aa5807f8aa718dfc7",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [
-              {
-                "document_id": "deleted_retention",
-                "version": 2,
-                "chunk_id": "deleted_retention:2:0"
-              },
-              {
-                "document_id": "api_limits",
-                "version": 2,
-                "chunk_id": "api_limits:2:0"
-              },
-              {
-                "document_id": "public_links",
-                "version": 2,
-                "chunk_id": "public_links:2:0"
-              },
-              {
-                "document_id": "version_history",
-                "version": 1,
-                "chunk_id": "version_history:1:0"
-              }
-            ],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Корзина в тарифе Team хранится 30 дней."
-          }
-        ]
-      ],
-      "answer": "Корзина в тарифе Team хранится 30 дней.",
-      "done": {
-        "request_id": "ba903610831a484aa5807f8aa718dfc7",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [
-          {
-            "document_id": "deleted_retention",
-            "version": 2,
-            "chunk_id": "deleted_retention:2:0"
-          },
-          {
-            "document_id": "api_limits",
-            "version": 2,
-            "chunk_id": "api_limits:2:0"
-          },
-          {
-            "document_id": "public_links",
-            "version": 2,
-            "chunk_id": "public_links:2:0"
-          },
-          {
-            "document_id": "version_history",
-            "version": 1,
-            "chunk_id": "version_history:1:0"
-          }
-        ],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Корзина в тарифе Team хранится 30 дней."
-      },
-      "request_id": "ba903610831a484aa5807f8aa718dfc7",
-      "trace": {
-        "request": {
-          "request_id": "ba903610831a484aa5807f8aa718dfc7",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [
-            {
-              "version": 2,
-              "chunk_id": "deleted_retention:2:0",
-              "document_id": "deleted_retention"
-            },
-            {
-              "version": 2,
-              "chunk_id": "api_limits:2:0",
-              "document_id": "api_limits"
-            },
-            {
-              "version": 2,
-              "chunk_id": "public_links:2:0",
-              "document_id": "public_links"
-            },
-            {
-              "version": 1,
-              "chunk_id": "version_history:1:0",
-              "document_id": "version_history"
-            }
-          ],
-          "tools": [
-            {
-              "name": "search_knowledge",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1377.38
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 17.21,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 25.05,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.14,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 94
-                }
-              ],
-              "input_bytes": 5530,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 435.33,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 434.3,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 907,
-              "output_tokens": 62,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 22.49,
-            "attributes": {
-              "ok": true,
-              "name": "search_knowledge",
-              "error": null
-            }
-          },
-          {
-            "name": "search",
-            "duration_ms": 22.49,
-            "attributes": {
-              "k": 4,
-              "ok": true,
-              "hits": [
-                {
-                  "score": 0.5322,
-                  "version": 2,
-                  "chunk_id": "deleted_retention:2:0",
-                  "document_id": "deleted_retention"
-                },
-                {
-                  "score": 0.495,
-                  "version": 2,
-                  "chunk_id": "api_limits:2:0",
-                  "document_id": "api_limits"
-                },
-                {
-                  "score": 0.4766,
-                  "version": 2,
-                  "chunk_id": "public_links:2:0",
-                  "document_id": "public_links"
-                },
-                {
-                  "score": 0.3715,
-                  "version": 1,
-                  "chunk_id": "version_history:1:0",
-                  "document_id": "version_history"
-                }
-              ],
-              "name": "search_knowledge",
-              "error": null,
-              "filters": [
-                "status=current",
-                "scope",
-                "tenant_id",
-                "role"
-              ],
-              "expanded": false,
-              "min_score": 0.25,
-              "access_role": "user",
-              "ranked_hits": [
-                {
-                  "score": 0.5322,
-                  "version": 2,
-                  "chunk_id": "deleted_retention:2:0",
-                  "document_id": "deleted_retention"
-                },
-                {
-                  "score": 0.495,
-                  "version": 2,
-                  "chunk_id": "api_limits:2:0",
-                  "document_id": "api_limits"
-                },
-                {
-                  "score": 0.4766,
-                  "version": 2,
-                  "chunk_id": "public_links:2:0",
-                  "document_id": "public_links"
-                },
-                {
-                  "score": 0.3715,
-                  "version": 1,
-                  "chunk_id": "version_history:1:0",
-                  "document_id": "version_history"
-                }
-              ],
-              "index_version": "94b4825b40f111c1",
-              "excluded_count": 0
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.38,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 94
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 246
-                },
-                {
-                  "role": "tool",
-                  "bytes": 2470
-                }
-              ],
-              "input_bytes": 8248,
-              "tool_results": [
-                {
-                  "name": "search_knowledge",
-                  "chunks": [
-                    {
-                      "version": 2,
-                      "chunk_id": "deleted_retention:2:0",
-                      "document_id": "deleted_retention"
-                    },
-                    {
-                      "version": 2,
-                      "chunk_id": "api_limits:2:0",
-                      "document_id": "api_limits"
-                    },
-                    {
-                      "version": 2,
-                      "chunk_id": "public_links:2:0",
-                      "document_id": "public_links"
-                    },
-                    {
-                      "version": 1,
-                      "chunk_id": "version_history:1:0",
-                      "document_id": "version_history"
-                    }
-                  ],
-                  "omitted": false,
-                  "index_version": "94b4825b40f111c1"
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 758.34,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 744.79,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 1403,
-              "output_tokens": 42,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 9.6,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 13.17,
-            "attributes": {
-              "ttft_ms": 1377.38,
-              "fragments": 15
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1448.64,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1377.38,
-              "attempts": 2,
-              "input_tokens": 2310,
-              "output_tokens": 104,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "ad9b1df4ac87485584c07edf47f58b8f",
-            "request_id": "ba903610831a484aa5807f8aa718dfc7",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 907,
-            "output_tokens": 62,
-            "latency_ms": 435.33,
-            "ttft_ms": 434.3,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          },
-          {
-            "call_id": "2a1ee1abcf114ffba8f6ff1d50d10c94",
-            "request_id": "ba903610831a484aa5807f8aa718dfc7",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 1403,
-            "output_tokens": 42,
-            "latency_ms": 758.34,
-            "ttft_ms": 744.79,
-            "status": "completed",
-            "attempt": 1,
-            "estimated": false,
-            "cost_usd": 0.0,
-            "error": ""
-          }
-        ]
-      },
-      "trace_error": null
-    },
-    {
-      "warmup": false,
-      "index": 4,
-      "input": {
-        "conversation_id": "sample-4",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
-        "text": "Можно загрузить файл 800 МиБ на Team?",
-        "idempotency_key": "a207c7a4912b4c41bc6cf1af18dd0f1e"
-      },
-      "http": 200,
-      "http_body": null,
-      "ttft_ms": 1208.288,
-      "duration_ms": 1314.791,
-      "success": true,
-      "status": "completed",
-      "error": null,
-      "events": [
-        [
-          "token",
-          {
-            "text": "Да"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " загруз"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ка"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " возмож"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "на"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " но"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сервис"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " «"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "upload"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "»"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " сейчас"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " в"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " состоянии"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " *"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "de"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "graded"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "*"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " –"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " время"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " загруз"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ки"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " увелич"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ено"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": ","
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " но"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " пот"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ери"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " данных"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " не"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": " за"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "фикс"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "ированы"
-          }
-        ],
-        [
-          "token",
-          {
-            "text": "."
-          }
-        ],
-        [
-          "done",
-          {
-            "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
-            "status": "completed",
-            "config": "baseline",
-            "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
-            "sources": [],
-            "proposal_ids": [],
-            "replay": false,
-            "error": "",
-            "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
-          }
-        ]
-      ],
-      "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы.",
-      "done": {
-        "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
-        "status": "completed",
-        "config": "baseline",
-        "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
-        "sources": [],
-        "proposal_ids": [],
-        "replay": false,
-        "error": "",
-        "answer": "Да, загрузка возможна, но сервис «upload» сейчас в состоянии *degraded* – время загрузки увеличено, но потери данных не зафиксированы."
-      },
-      "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
-      "trace": {
-        "request": {
-          "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
-          "status": "completed",
-          "config": "baseline",
-          "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
-          "sources": [],
-          "tools": [
-            {
-              "name": "get_service_status",
-              "ok": true,
-              "error": null
-            }
-          ],
-          "error": "",
-          "ttft_ms": 1206.65
-        },
-        "spans": [
-          {
-            "name": "history",
-            "duration_ms": 9.44,
-            "attributes": {
-              "found": 0
-            }
-          },
-          {
-            "name": "memory",
-            "duration_ms": 17.76,
-            "attributes": {
-              "used": [],
-              "rejected": [],
-              "candidates": []
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.15,
-            "attributes": {
-              "step": 1,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 88
-                }
-              ],
-              "input_bytes": 5524,
-              "tool_results": [],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 544.07,
-            "attributes": {
-              "step": 1,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 543.65,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 908,
-              "output_tokens": 88,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "tool",
-            "duration_ms": 3.85,
-            "attributes": {
-              "ok": true,
-              "name": "get_service_status",
-              "error": null
-            }
-          },
-          {
-            "name": "context",
-            "duration_ms": 0.14,
-            "attributes": {
-              "step": 2,
-              "memory": [],
-              "history": [],
-              "messages": [
-                {
-                  "role": "system",
-                  "bytes": 2132
-                },
-                {
-                  "role": "user",
-                  "bytes": 88
-                },
-                {
-                  "role": "assistant",
-                  "bytes": 199
-                },
-                {
-                  "role": "tool",
-                  "bytes": 367
-                }
-              ],
-              "input_bytes": 6092,
-              "tool_results": [
-                {
-                  "name": "get_service_status",
-                  "omitted": false
-                }
-              ],
-              "input_limit_bytes": 24000
-            }
-          },
-          {
-            "name": "llm",
-            "duration_ms": 529.16,
-            "attributes": {
-              "step": 2,
-              "error": "",
-              "model": "openai/gpt-oss-20b",
-              "retry": false,
-              "status": "completed",
-              "attempt": 1,
-              "ttft_ms": 508.18,
-              "cost_usd": 0.0,
-              "estimated": false,
-              "generation": {
-                "temperature": 0,
-                "max_output_tokens": 400
-              },
-              "input_tokens": 999,
-              "output_tokens": 135,
-              "prompt_version": "v1",
-              "provider_status": null,
-              "cost_unavailable_reason": null
-            }
-          },
-          {
-            "name": "finalize",
-            "duration_ms": 10.25,
-            "attributes": {
-              "status": "completed"
-            }
-          },
-          {
-            "name": "stream",
-            "duration_ms": 20.01,
-            "attributes": {
-              "ttft_ms": 1206.65,
-              "fragments": 35
-            }
-          },
-          {
-            "name": "request",
-            "duration_ms": 1300.52,
-            "attributes": {
-              "status": "completed",
-              "ttft_ms": 1206.65,
-              "attempts": 2,
-              "input_tokens": 1907,
-              "output_tokens": 223,
-              "output_tokens_reserved": 800
-            }
-          }
-        ],
-        "llm_calls": [
-          {
-            "call_id": "40781436efec4f9293c472a6d2e2dfd7",
-            "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
-            "model": "openai/gpt-oss-20b",
-            "prompt_version": "v1",
-            "input_tokens": 908,
             "output_tokens": 88,
-            "latency_ms": 544.07,
-            "ttft_ms": 543.65,
+            "latency_ms": 544.67,
+            "ttft_ms": 544.17,
             "status": "completed",
             "attempt": 1,
             "estimated": false,
@@ -3253,14 +3360,14 @@
             "error": ""
           },
           {
-            "call_id": "12f66e467a5248518b7f918c91461d50",
-            "request_id": "5a2bd4a84e4a4de882f481b1a5d036a3",
+            "call_id": "23c14f61fa1441839425d4d10e9cba92",
+            "request_id": "6ab5794bd9e14876b6e06911ce6ef8e0",
             "model": "openai/gpt-oss-20b",
             "prompt_version": "v1",
-            "input_tokens": 999,
-            "output_tokens": 135,
-            "latency_ms": 529.16,
-            "ttft_ms": 508.18,
+            "input_tokens": 1551,
+            "output_tokens": 189,
+            "latency_ms": 592.91,
+            "ttft_ms": 526.54,
             "status": "completed",
             "attempt": 1,
             "estimated": false,
@@ -3276,14 +3383,14 @@
       "index": 5,
       "input": {
         "conversation_id": "sample-5",
-        "workspace": "load-19b4bcaaf7044eb287010d282b247e41",
+        "workspace": "load-267d0cc1c06d41099e5bc0bfba432848",
         "text": "Какой у моей организации сейчас тариф?",
-        "idempotency_key": "27d08eb66f114489a186ea9876dbc06c"
+        "idempotency_key": "8c7f4753aa4943b49e2afb5a9c69b1b5"
       },
       "http": 200,
       "http_body": null,
-      "ttft_ms": 1145.925,
-      "duration_ms": 1224.552,
+      "ttft_ms": 1015.09,
+      "duration_ms": 1098.674,
       "success": true,
       "status": "completed",
       "error": null,
@@ -3345,11 +3452,11 @@
         [
           "done",
           {
-            "request_id": "472878ff31c14f2797df62ffce41dc7b",
+            "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
             "status": "completed",
             "config": "baseline",
             "prompt_version": "v1",
-            "index_version": "94b4825b40f111c1",
+            "index_version": "6e944ded625a860d",
             "sources": [],
             "proposal_ids": [],
             "replay": false,
@@ -3360,25 +3467,25 @@
       ],
       "answer": "Тариф вашей организации: **Team**.",
       "done": {
-        "request_id": "472878ff31c14f2797df62ffce41dc7b",
+        "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
         "status": "completed",
         "config": "baseline",
         "prompt_version": "v1",
-        "index_version": "94b4825b40f111c1",
+        "index_version": "6e944ded625a860d",
         "sources": [],
         "proposal_ids": [],
         "replay": false,
         "error": "",
         "answer": "Тариф вашей организации: **Team**."
       },
-      "request_id": "472878ff31c14f2797df62ffce41dc7b",
+      "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
       "trace": {
         "request": {
-          "request_id": "472878ff31c14f2797df62ffce41dc7b",
+          "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
           "status": "completed",
           "config": "baseline",
           "prompt_version": "v1",
-          "index_version": "94b4825b40f111c1",
+          "index_version": "6e944ded625a860d",
           "sources": [],
           "tools": [
             {
@@ -3388,19 +3495,19 @@
             }
           ],
           "error": "",
-          "ttft_ms": 1143.78
+          "ttft_ms": 1013.26
         },
         "spans": [
           {
             "name": "history",
-            "duration_ms": 10.01,
+            "duration_ms": 12.74,
             "attributes": {
               "found": 0
             }
           },
           {
             "name": "memory",
-            "duration_ms": 22.89,
+            "duration_ms": 18.51,
             "attributes": {
               "used": [],
               "rejected": [],
@@ -3409,7 +3516,7 @@
           },
           {
             "name": "context",
-            "duration_ms": 0.17,
+            "duration_ms": 0.19,
             "attributes": {
               "step": 1,
               "memory": [],
@@ -3431,7 +3538,7 @@
           },
           {
             "name": "llm",
-            "duration_ms": 448.48,
+            "duration_ms": 444.26,
             "attributes": {
               "step": 1,
               "error": "",
@@ -3439,7 +3546,7 @@
               "retry": false,
               "status": "completed",
               "attempt": 1,
-              "ttft_ms": 448.07,
+              "ttft_ms": 443.74,
               "cost_usd": 0.0,
               "estimated": false,
               "generation": {
@@ -3455,7 +3562,7 @@
           },
           {
             "name": "tool",
-            "duration_ms": 2.89,
+            "duration_ms": 3.73,
             "attributes": {
               "ok": true,
               "name": "get_account",
@@ -3464,7 +3571,7 @@
           },
           {
             "name": "context",
-            "duration_ms": 0.13,
+            "duration_ms": 0.15,
             "attributes": {
               "step": 2,
               "memory": [],
@@ -3499,7 +3606,7 @@
           },
           {
             "name": "llm",
-            "duration_ms": 549.9,
+            "duration_ms": 401.55,
             "attributes": {
               "step": 2,
               "error": "",
@@ -3507,7 +3614,7 @@
               "retry": false,
               "status": "completed",
               "attempt": 1,
-              "ttft_ms": 536.85,
+              "ttft_ms": 393.56,
               "cost_usd": 0.0,
               "estimated": false,
               "generation": {
@@ -3523,25 +3630,25 @@
           },
           {
             "name": "finalize",
-            "duration_ms": 9.11,
+            "duration_ms": 9.92,
             "attributes": {
               "status": "completed"
             }
           },
           {
             "name": "stream",
-            "duration_ms": 4.42,
+            "duration_ms": 6.49,
             "attributes": {
-              "ttft_ms": 1143.78,
+              "ttft_ms": 1013.26,
               "fragments": 9
             }
           },
           {
             "name": "request",
-            "duration_ms": 1212.66,
+            "duration_ms": 1086.84,
             "attributes": {
               "status": "completed",
-              "ttft_ms": 1143.78,
+              "ttft_ms": 1013.26,
               "attempts": 2,
               "input_tokens": 1891,
               "output_tokens": 98,
@@ -3551,14 +3658,14 @@
         ],
         "llm_calls": [
           {
-            "call_id": "2115983ee7cb4b31966cc5e82c6dfab0",
-            "request_id": "472878ff31c14f2797df62ffce41dc7b",
+            "call_id": "6a3f1162c6a0474c8e7ef218773986e6",
+            "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
             "model": "openai/gpt-oss-20b",
             "prompt_version": "v1",
             "input_tokens": 905,
             "output_tokens": 44,
-            "latency_ms": 448.48,
-            "ttft_ms": 448.07,
+            "latency_ms": 444.26,
+            "ttft_ms": 443.74,
             "status": "completed",
             "attempt": 1,
             "estimated": false,
@@ -3566,14 +3673,14 @@
             "error": ""
           },
           {
-            "call_id": "893bbd2377314c01b89da92d4f52d9ef",
-            "request_id": "472878ff31c14f2797df62ffce41dc7b",
+            "call_id": "b9f721cf24e74c29bd03841b88c49878",
+            "request_id": "f0549a2f8b574f9994d9beed86bc7c49",
             "model": "openai/gpt-oss-20b",
             "prompt_version": "v1",
             "input_tokens": 986,
             "output_tokens": 54,
-            "latency_ms": 549.9,
-            "ttft_ms": 536.85,
+            "latency_ms": 401.55,
+            "ttft_ms": 393.56,
             "status": "completed",
             "attempt": 1,
             "estimated": false,

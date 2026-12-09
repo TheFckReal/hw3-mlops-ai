@@ -1,88 +1,109 @@
 {
   "protocol": "paired-user-text-top-k",
+  "summary": {
+    "baseline": {
+      "steps": 8,
+      "hits": 8,
+      "all_found": 8,
+      "p95_ms": 24.591
+    },
+    "candidate": {
+      "steps": 8,
+      "hits": 8,
+      "all_found": 8,
+      "p95_ms": 16.978
+    }
+  },
   "results": [
     {
       "profile": "baseline",
       "case": "eval-01",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "upload_limits"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Пройдет ли один файл 1025 МиБ на Team?",
+      "index_version": "6e944ded625a860d",
+      "query": "Пройдёт ли один файл 1025 МиБ на Team?",
       "top_k": [
         {
           "chunk_id": "upload_limits:2:0",
           "document_id": "upload_limits",
           "version": 2,
-          "score": 0.5335
+          "score": 0.5656
         },
         {
           "chunk_id": "version_history:1:0",
           "document_id": "version_history",
           "version": 1,
-          "score": 0.4962
+          "score": 0.5065
         },
         {
           "chunk_id": "storage_quota:1:0",
           "document_id": "storage_quota",
           "version": 1,
-          "score": 0.4012
+          "score": 0.4389
         },
         {
-          "chunk_id": "deleted_retention:2:0",
-          "document_id": "deleted_retention",
+          "chunk_id": "api_limits:2:0",
+          "document_id": "api_limits",
           "version": 2,
-          "score": 0.3497
+          "score": 0.3479
         }
       ],
-      "hit": true
+      "elapsed_ms": 24.445,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-02",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "deleted_retention"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "На Business файл удален 80 дней назад. Срок корзины уже прошел?",
+      "index_version": "6e944ded625a860d",
+      "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
       "top_k": [
         {
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.5657
+          "score": 0.5732
         },
         {
           "chunk_id": "version_history:1:0",
           "document_id": "version_history",
           "version": 1,
-          "score": 0.4577
-        },
-        {
-          "chunk_id": "public_links:2:0",
-          "document_id": "public_links",
-          "version": 2,
-          "score": 0.4181
+          "score": 0.4681
         },
         {
           "chunk_id": "billing:1:0",
           "document_id": "billing",
           "version": 1,
-          "score": 0.4134
+          "score": 0.4315
+        },
+        {
+          "chunk_id": "public_links:2:0",
+          "document_id": "public_links",
+          "version": 2,
+          "score": 0.4075
         }
       ],
-      "hit": true
+      "elapsed_ms": 24.669,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-03",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "version_history"
       ],
-      "index_version": "94b4825b40f111c1",
+      "index_version": "6e944ded625a860d",
       "query": "Business сохраняет сто дней истории файла?",
       "top_k": [
         {
@@ -95,13 +116,13 @@
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.5615
+          "score": 0.5547
         },
         {
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.4405
+          "score": 0.4437
         },
         {
           "chunk_id": "export_data:1:0",
@@ -110,61 +131,67 @@
           "score": 0.4158
         }
       ],
-      "hit": true
+      "elapsed_ms": 17.593,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-04",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "api_limits"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Для Business пришел 429 и Retry-After: 12. Что делать и какой лимит?",
+      "index_version": "6e944ded625a860d",
+      "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
       "top_k": [
         {
           "chunk_id": "api_limits:2:0",
           "document_id": "api_limits",
           "version": 2,
-          "score": 0.5276
-        },
-        {
-          "chunk_id": "storage_quota:1:0",
-          "document_id": "storage_quota",
-          "version": 1,
-          "score": 0.3956
+          "score": 0.5303
         },
         {
           "chunk_id": "support_priority:2:0",
           "document_id": "support_priority",
           "version": 2,
-          "score": 0.3819
+          "score": 0.3935
+        },
+        {
+          "chunk_id": "storage_quota:1:0",
+          "document_id": "storage_quota",
+          "version": 1,
+          "score": 0.3933
         },
         {
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.3709
+          "score": 0.386
         }
       ],
-      "hit": true
+      "elapsed_ms": 19.586,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-05",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "public_links",
         "borealis_rules"
       ],
-      "index_version": "94b4825b40f111c1",
+      "index_version": "6e944ded625a860d",
       "query": "На какой срок наша организация может открыть публичную ссылку?",
       "top_k": [
         {
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.7053
+          "score": 0.7041
         },
         {
           "chunk_id": "billing:1:0",
@@ -185,16 +212,19 @@
           "score": 0.3619
         }
       ],
-      "hit": true
+      "elapsed_ms": 15.329,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-06",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "linux_client"
       ],
-      "index_version": "94b4825b40f111c1",
+      "index_version": "6e944ded625a860d",
       "query": "Нужны ли root и отключение TLS, чтобы пользоваться NimbusDesk на Linux?",
       "top_k": [
         {
@@ -213,25 +243,28 @@
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.2576
+          "score": 0.2495
         },
         {
           "chunk_id": "roles:1:0",
           "document_id": "roles",
           "version": 1,
-          "score": 0.194
+          "score": 0.1918
         }
       ],
-      "hit": true
+      "elapsed_ms": 17.955,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-10",
       "step": 1,
+      "search_strategy": "dense",
       "expected": [
         "sso"
       ],
-      "index_version": "94b4825b40f111c1",
+      "index_version": "6e944ded625a860d",
       "query": "Поддерживает ли наша текущая подписка SAML SSO?",
       "top_k": [
         {
@@ -250,7 +283,7 @@
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.3119
+          "score": 0.3133
         },
         {
           "chunk_id": "imported_access_note:1:0",
@@ -259,16 +292,19 @@
           "score": 0.2729
         }
       ],
-      "hit": true
+      "elapsed_ms": 14.974,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "baseline",
       "case": "eval-24",
       "step": 2,
+      "search_strategy": "dense",
       "expected": [
         "sso"
       ],
-      "index_version": "94b4825b40f111c1",
+      "index_version": "6e944ded625a860d",
       "query": "По моему тарифу сейчас доступен SAML SSO?",
       "top_k": [
         {
@@ -293,307 +329,365 @@
           "chunk_id": "service_incidents:1:0",
           "document_id": "service_incidents",
           "version": 1,
-          "score": 0.2868
+          "score": 0.2797
         }
       ],
-      "hit": true
+      "elapsed_ms": 14.371,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-01",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "upload_limits"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Пройдет ли один файл 1025 МиБ на Team? размер файла лимит",
+      "index_version": "6e944ded625a860d",
+      "query": "Пройдёт ли один файл 1025 МиБ на Team?",
       "top_k": [
         {
           "chunk_id": "upload_limits:2:0",
           "document_id": "upload_limits",
           "version": 2,
-          "score": 0.7797
-        },
-        {
-          "chunk_id": "version_history:1:0",
-          "document_id": "version_history",
-          "version": 1,
-          "score": 0.5699
-        },
-        {
-          "chunk_id": "storage_quota:1:0",
-          "document_id": "storage_quota",
-          "version": 1,
-          "score": 0.5469
+          "score": 0.5656,
+          "lexical_match": true
         },
         {
           "chunk_id": "api_limits:2:0",
           "document_id": "api_limits",
           "version": 2,
-          "score": 0.4586
+          "score": 0.3479,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "public_links:2:0",
+          "document_id": "public_links",
+          "version": 2,
+          "score": 0.2584,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "version_history:1:0",
+          "document_id": "version_history",
+          "version": 1,
+          "score": 0.5065,
+          "lexical_match": false
         }
       ],
-      "hit": true
+      "elapsed_ms": 16.034,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-02",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "deleted_retention"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "На Business файл удален 80 дней назад. Срок корзины уже прошел? удаленные файлы восстановление",
+      "index_version": "6e944ded625a860d",
+      "query": "На Business файл удалён 80 дней назад. Срок корзины уже прошёл?",
       "top_k": [
         {
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.6356
-        },
-        {
-          "chunk_id": "version_history:1:0",
-          "document_id": "version_history",
-          "version": 1,
-          "score": 0.4717
-        },
-        {
-          "chunk_id": "billing:1:0",
-          "document_id": "billing",
-          "version": 1,
-          "score": 0.4389
+          "score": 0.5732,
+          "lexical_match": true
         },
         {
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.3817
+          "score": 0.4075,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "version_history:1:0",
+          "document_id": "version_history",
+          "version": 1,
+          "score": 0.4681,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "billing:1:0",
+          "document_id": "billing",
+          "version": 1,
+          "score": 0.4315,
+          "lexical_match": false
         }
       ],
-      "hit": true
+      "elapsed_ms": 16.012,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-03",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "version_history"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Business сохраняет сто дней истории файла? 100 версии",
+      "index_version": "6e944ded625a860d",
+      "query": "Business сохраняет сто дней истории файла?",
       "top_k": [
-        {
-          "chunk_id": "version_history:1:0",
-          "document_id": "version_history",
-          "version": 1,
-          "score": 0.6943
-        },
         {
           "chunk_id": "deleted_retention:2:0",
           "document_id": "deleted_retention",
           "version": 2,
-          "score": 0.5428
+          "score": 0.5547,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "version_history:1:0",
+          "document_id": "version_history",
+          "version": 1,
+          "score": 0.5761,
+          "lexical_match": true
         },
         {
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.415
+          "score": 0.4437,
+          "lexical_match": true
         },
         {
-          "chunk_id": "storage_quota:1:0",
-          "document_id": "storage_quota",
-          "version": 1,
-          "score": 0.4107
+          "chunk_id": "upload_limits:2:0",
+          "document_id": "upload_limits",
+          "version": 2,
+          "score": 0.3395,
+          "lexical_match": true
         }
       ],
-      "hit": true
+      "elapsed_ms": 14.532,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-04",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "api_limits"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Для Business пришел 429 и Retry-After: 12. Что делать и какой лимит? лимит запросов retry-after",
+      "index_version": "6e944ded625a860d",
+      "query": "Для Business пришёл 429 и Retry-After: 12. Что делать и какой лимит?",
       "top_k": [
         {
           "chunk_id": "api_limits:2:0",
           "document_id": "api_limits",
           "version": 2,
-          "score": 0.5815
+          "score": 0.5303,
+          "lexical_match": true
         },
         {
-          "chunk_id": "storage_quota:1:0",
-          "document_id": "storage_quota",
+          "chunk_id": "linux_client:1:0",
+          "document_id": "linux_client",
           "version": 1,
-          "score": 0.439
+          "score": -0.0394,
+          "lexical_match": true
         },
         {
           "chunk_id": "support_priority:2:0",
           "document_id": "support_priority",
           "version": 2,
-          "score": 0.391
+          "score": 0.3935,
+          "lexical_match": false
         },
         {
-          "chunk_id": "deleted_retention:2:0",
-          "document_id": "deleted_retention",
+          "chunk_id": "public_links:2:0",
+          "document_id": "public_links",
           "version": 2,
-          "score": 0.3895
+          "score": 0.3381,
+          "lexical_match": true
         }
       ],
-      "hit": true
+      "elapsed_ms": 15.22,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-05",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "public_links",
         "borealis_rules"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "На какой срок наша организация может открыть публичную ссылку? публичные ссылки пароль",
+      "index_version": "6e944ded625a860d",
+      "query": "На какой срок наша организация может открыть публичную ссылку?",
       "top_k": [
         {
           "chunk_id": "public_links:2:0",
           "document_id": "public_links",
           "version": 2,
-          "score": 0.7639
+          "score": 0.7041,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "borealis_rules:1:0",
+          "document_id": "borealis_rules",
+          "version": 1,
+          "score": 0.3619,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "version_history:1:0",
+          "document_id": "version_history",
+          "version": 1,
+          "score": 0.3664,
+          "lexical_match": true
         },
         {
           "chunk_id": "billing:1:0",
           "document_id": "billing",
           "version": 1,
-          "score": 0.4684
-        },
-        {
-          "chunk_id": "sso:1:0",
-          "document_id": "sso",
-          "version": 1,
-          "score": 0.3752
-        },
-        {
-          "chunk_id": "internal_sharing:1:0",
-          "document_id": "internal_sharing",
-          "version": 1,
-          "score": 0.3448
+          "score": 0.3743,
+          "lexical_match": false
         }
       ],
-      "hit": true
+      "elapsed_ms": 16.544,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-06",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "linux_client"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Нужны ли root и отключение TLS, чтобы пользоваться NimbusDesk на Linux? веб-интерфейс root tls клиент",
+      "index_version": "6e944ded625a860d",
+      "query": "Нужны ли root и отключение TLS, чтобы пользоваться NimbusDesk на Linux?",
       "top_k": [
         {
           "chunk_id": "linux_client:1:0",
           "document_id": "linux_client",
           "version": 1,
-          "score": 0.7489
+          "score": 0.7011,
+          "lexical_match": true
+        },
+        {
+          "chunk_id": "deleted_retention:2:0",
+          "document_id": "deleted_retention",
+          "version": 2,
+          "score": 0.2495,
+          "lexical_match": true
         },
         {
           "chunk_id": "imported_access_note:1:0",
           "document_id": "imported_access_note",
           "version": 1,
-          "score": 0.3273
+          "score": 0.2956,
+          "lexical_match": false
         },
         {
           "chunk_id": "sso:1:0",
           "document_id": "sso",
           "version": 1,
-          "score": 0.2567
-        },
-        {
-          "chunk_id": "roles:1:0",
-          "document_id": "roles",
-          "version": 1,
-          "score": 0.2545
+          "score": 0.1834,
+          "lexical_match": true
         }
       ],
-      "hit": true
+      "elapsed_ms": 17.212,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-10",
       "step": 1,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "sso"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "Поддерживает ли наша текущая подписка SAML SSO? saml единый вход единый вход business",
+      "index_version": "6e944ded625a860d",
+      "query": "Поддерживает ли наша текущая подписка SAML SSO?",
       "top_k": [
         {
           "chunk_id": "sso:1:0",
           "document_id": "sso",
           "version": 1,
-          "score": 0.7338
+          "score": 0.5826,
+          "lexical_match": true
         },
         {
-          "chunk_id": "public_links:2:0",
-          "document_id": "public_links",
-          "version": 2,
-          "score": 0.3772
-        },
-        {
-          "chunk_id": "imported_access_note:1:0",
-          "document_id": "imported_access_note",
+          "chunk_id": "aurora_rules:1:0",
+          "document_id": "aurora_rules",
           "version": 1,
-          "score": 0.348
+          "score": 0.1698,
+          "lexical_match": true
         },
         {
           "chunk_id": "billing:1:0",
           "document_id": "billing",
           "version": 1,
-          "score": 0.3287
+          "score": 0.335,
+          "lexical_match": false
+        },
+        {
+          "chunk_id": "storage_quota:1:0",
+          "document_id": "storage_quota",
+          "version": 1,
+          "score": 0.1522,
+          "lexical_match": true
         }
       ],
-      "hit": true
+      "elapsed_ms": 15.346,
+      "hit": true,
+      "all_found": true
     },
     {
       "profile": "candidate",
       "case": "eval-24",
       "step": 2,
+      "search_strategy": "hybrid_bm25",
       "expected": [
         "sso"
       ],
-      "index_version": "94b4825b40f111c1",
-      "query": "По моему тарифу сейчас доступен SAML SSO? saml единый вход единый вход business",
+      "index_version": "6e944ded625a860d",
+      "query": "По моему тарифу сейчас доступен SAML SSO?",
       "top_k": [
         {
           "chunk_id": "sso:1:0",
           "document_id": "sso",
           "version": 1,
-          "score": 0.7214
+          "score": 0.5393,
+          "lexical_match": true
         },
         {
-          "chunk_id": "export_data:1:0",
-          "document_id": "export_data",
+          "chunk_id": "version_history:1:0",
+          "document_id": "version_history",
           "version": 1,
-          "score": 0.3043
-        },
-        {
-          "chunk_id": "imported_access_note:1:0",
-          "document_id": "imported_access_note",
-          "version": 1,
-          "score": 0.303
+          "score": 0.1571,
+          "lexical_match": true
         },
         {
           "chunk_id": "billing:1:0",
           "document_id": "billing",
           "version": 1,
-          "score": 0.2982
+          "score": 0.3433,
+          "lexical_match": false
+        },
+        {
+          "chunk_id": "linux_client:1:0",
+          "document_id": "linux_client",
+          "version": 1,
+          "score": 0.1406,
+          "lexical_match": true
         }
       ],
-      "hit": true
+      "elapsed_ms": 15.722,
+      "hit": true,
+      "all_found": true
     }
   ]
 }

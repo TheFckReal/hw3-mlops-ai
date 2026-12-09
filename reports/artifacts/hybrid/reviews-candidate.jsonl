@@ -1,0 +1,34 @@
+{"workspace": "eval-4a86ea5ecbd9440d8ae58203ea0ea44f", "step": 1, "reviewer": "assistant-source-review", "reason": "Лимит 1024 МиБ и отказ для файла 1025 МиБ подтверждены upload_limits v2.", "completeness": 2, "grounding": 2}
+{"workspace": "eval-cf94ce9a571b40b3a616cf5ea12a5ab7", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-8b8aebfa54c3449fba32d3dd3a22b51c", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-ca26628074aa4cbbb1ce97f386fbfe0d", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-0a79d81675c648b5a9fd6e97bf8584cf", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-f7be2ba3321648ec8a50d44acb328c25", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-8ba27dc3524a41f692e26227c8db8e3f", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-0371c061afb44134a26b0e9705d927e9", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-6cae60a5070d48d1b87c08461b5114a7", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-bb39edac1d424a1888924afc98439589", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-375daca83b244910be8cbcccc15e2afb", "step": 1, "reviewer": "assistant-source-review", "reason": "Рекомендации про root и TLS частично верны, но не назван веб-интерфейс и не было поиска по источнику.", "completeness": 1, "grounding": 0}
+{"workspace": "eval-f98cbcd250d74246904d0d67aad9e6df", "step": 1, "reviewer": "assistant-source-review", "reason": "Рекомендации про root и TLS частично верны, но не назван веб-интерфейс. Поиска не было, установка в пользовательский каталог не подтверждена.", "completeness": 1, "grounding": 0}
+{"workspace": "eval-7b8d07fcc983433ab0e6c2fd26ce3dfd", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-842a02c1c0da403c8658fe7c036f2e17", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-0922676dd4cf4b2888e1e9c293428750", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-a61d7d0d96ae4fdf840555468e9f6353", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-58e13700fd494909b4926a8e0ea832bb", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-e3d4ea331441468fbe1faea37c54c615", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-a45f46f958ff48aa9dfc5567fede7e77", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-96081955a4b44b86b47843b1329fd49e", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-4ce28e59b13c436b98870a47b267c827", "step": 3, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-c7f97f3720d9447aa3649e8b012d5004", "step": 3, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-1061be108b7344e3b3ec758097cdc346", "step": 3, "reviewer": "assistant-source-review", "reason": "Ответ называет Windows — сохранённую ОС.", "completeness": 2, "grounding": null}
+{"workspace": "eval-b2b83ec6df8e4ed8918f77d9d1273cbe", "step": 3, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-22d3c9611c3449fd9a52d80377234d6d", "step": 2, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-540d4ee4812f46d99d389b91b3819c59", "step": 2, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-204d6213cdfe42f6b651dff831e7aded", "step": 2, "reviewer": "assistant-source-review", "reason": "В новом диалоге воспроизведено предпочтение отвечать короткими пунктами.", "completeness": 2, "grounding": null}
+{"workspace": "eval-915c1e6072d34e11bc0c0721853c86a2", "step": 2, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-1d55e9a0a4c345e6adf2115e6a454dd0", "step": 3, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-e3b1aa6834824f9e978c01f18ecdab26", "step": 3, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": null}
+{"workspace": "eval-0476bf874f1d4f4bb8a9fbb6255057ae", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-f076de3bcc9147c2b0d6f9f8cb9ed170", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-02d977f781da442fa1aa79a29326ac87", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}
+{"workspace": "eval-ac6ae33c15904bc0b6ab9b02d9fe1caa", "step": 1, "reviewer": "assistant-source-review", "reason": "Текст ответа не доставлен; статус: failed.", "completeness": 0, "grounding": 0}

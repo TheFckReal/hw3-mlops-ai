@@ -12,21 +12,6 @@ CHUNK_SIZE = 700
 INDEX_FORMAT_VERSION = 1
 INDEX_DOCUMENT_FIELDS = ("document_id", "version", "title", "text", "scope", "tenant_id", "status")
 
-EXPANSIONS = (
-    ("сто", "100"),
-    ("истори", "версии"),
-    ("корзин", "удаленные файлы восстановление"),
-    ("ссылк", "публичные ссылки пароль"),
-    ("sso", "saml единый вход"),
-    ("saml", "единый вход business"),
-    ("linux", "веб-интерфейс root tls клиент"),
-    ("429", "лимит запросов retry-after"),
-    ("очеред", "эскалация оператор"),
-    ("загруз", "размер файла лимит"),
-    ("миб", "размер файла лимит"),
-)
-
-
 def load_knowledge(path: Path | None = None) -> list[dict]:
     source = path or ROOT / "data" / "knowledge.jsonl"
     return [json.loads(line) for line in source.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -53,14 +38,6 @@ def split_text(text: str, size: int = CHUNK_SIZE) -> list[str]:
     if buffer:
         parts.append(buffer)
     return parts
-
-
-def expand_query(text: str) -> str:
-    lowered = text.lower()
-    extra = [addition for needle, addition in EXPANSIONS if needle in lowered]
-    if not extra:
-        return text
-    return f"{text} {' '.join(extra)}"
 
 
 async def index_documents(

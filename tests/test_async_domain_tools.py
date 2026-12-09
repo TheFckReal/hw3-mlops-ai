@@ -173,7 +173,7 @@ def test_tools_await_repo_and_domain(monkeypatch):
     ctx = SimpleNamespace(
         repo=repo, domain=domain, token="token", workspace="w", memory_user="scoped-memory", proposal_user="w:alice",
         conversation_id="c", identity=SimpleNamespace(tenant_id="tenant", role="user"),
-        settings=SimpleNamespace(search_expand=False, search_k=3, min_score=0.5, max_chunks=2),
+        settings=SimpleNamespace(search_hybrid=False, search_k=3, min_score=0.5, max_chunks=2),
     )
 
     async def run():

@@ -2,9 +2,7 @@
 var/
 config/active.json
 reports/artifacts/*
-!reports/artifacts/.gitkeep
-!reports/artifacts/demo-traces.json
-!reports/artifacts/final/
+!reports/artifacts/hybrid/
 .venv/
 __pycache__/
 .pytest_cache/
