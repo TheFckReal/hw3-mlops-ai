@@ -19,6 +19,23 @@ DEFAULT_K = 4
 TIMEOUT = 60
 
 
+class StartPacer:
+    """Минимальный интервал между стартами последовательных запросов."""
+
+    def __init__(self, interval_s: float):
+        self.interval_s = interval_s
+        self.next_start = None
+
+    def wait(self):
+        if not self.interval_s:
+            return
+        now = time.perf_counter()
+        if self.next_start is not None and now < self.next_start:
+            time.sleep(self.next_start - now)
+            now = time.perf_counter()
+        self.next_start = now + self.interval_s
+
+
 def auth(user: str) -> dict:
     fallback = {
         "alice": "dev-student",

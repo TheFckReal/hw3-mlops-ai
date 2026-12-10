@@ -98,6 +98,39 @@ def test_budgeted_context_keeps_retrieval_and_never_traces_arbitrary_text(monkey
     assert context["memory"] == [{"fact_id": "fact-1", "version": 3}]
 
 
+def test_unterminated_model_reply_is_not_added_to_history(monkeypatch):
+    monkeypatch.setattr(agent, "embed", lambda *args, **kwargs: [])
+    monkeypatch.setenv("LLM_API_KEY", "test-token")
+    monkeypatch.setenv("LLM_BASE_URL", "https://example.invalid")
+
+    class Stream:
+        async def __aiter__(self):
+            delta = SimpleNamespace(content="частичный ответ", tool_calls=None)
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=delta, finish_reason=None)], usage=None)
+
+        async def close(self):
+            pass
+
+    async def create(**kwargs):
+        return Stream()
+
+    async def close():
+        pass
+
+    provider = SimpleNamespace(chat=SimpleNamespace(completions=SimpleNamespace(create=create)), close=close)
+    monkeypatch.setattr(openai, "AsyncOpenAI", lambda **kwargs: provider)
+
+    async def run():
+        repo = MemoryRepo()
+        outcome, _, _ = await _run(repo, LiveLLM(0, 50), _settings(), "query")
+        assert outcome["status"] == "failed"
+        assert outcome["error"] == "incomplete_model_stream"
+        assert await repo.history("conv", 10) == []
+        assert all(message["role"] != "assistant" for message in repo.messages)
+
+    asyncio.run(run())
+
+
 def test_live_retries_consume_request_budgets_and_are_traced(monkeypatch):
     monkeypatch.setattr(agent, "embed", lambda *args, **kwargs: [])
     monkeypatch.setenv("LLM_API_KEY", "hidden-model-token")
@@ -110,7 +143,8 @@ def test_live_retries_consume_request_budgets_and_are_traced(monkeypatch):
             self.delta = SimpleNamespace(content=content, tool_calls=tool_calls)
 
         async def __aiter__(self):
-            yield SimpleNamespace(choices=[SimpleNamespace(delta=self.delta)], usage=None)
+            reason = "tool_calls" if self.delta.tool_calls else "stop"
+            yield SimpleNamespace(choices=[SimpleNamespace(delta=self.delta, finish_reason=reason)], usage=None)
 
         async def close(self):
             pass

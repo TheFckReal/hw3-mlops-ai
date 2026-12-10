@@ -54,7 +54,8 @@ class LiveLLM:
         result = LLMResult(model=self.model, attempt=attempt, status="failed", estimated=False)
         parts, calls = [], {}
         stream = usage = None
-        retry = length_limited = False
+        retry = False
+        finish_reason = None
         try:
             stream = await client.chat.completions.create(
                 model=self.model, temperature=self.temperature, max_tokens=output_limit,
@@ -68,7 +69,7 @@ class LiveLLM:
                         continue
                     choice = chunk.choices[0]
                     delta = choice.delta
-                    length_limited |= getattr(choice, "finish_reason", None) == "length"
+                    finish_reason = getattr(choice, "finish_reason", None) or finish_reason
                     if result.ttft_ms is None and (delta.content or delta.tool_calls):
                         result.ttft_ms = _ms(started)
                     if delta.content:
@@ -83,8 +84,13 @@ class LiveLLM:
                             slot[2] += tool.function.arguments or ""
             finally:
                 await stream.close()
-            if length_limited or (getattr(usage, "completion_tokens", None) or 0) > output_limit:
+            if finish_reason is None:
+                result.error = "incomplete_model_stream"
+                retry = not parts
+            elif finish_reason == "length" or (getattr(usage, "completion_tokens", None) or 0) > output_limit:
                 result.status, result.error = "limited", "исчерпан лимит вывода модели"
+            elif finish_reason not in {"stop", "tool_calls"} or bool(calls) != (finish_reason == "tool_calls"):
+                result.error = "unexpected_model_finish"
             else:
                 result.status = "completed"
                 for call_id, name, raw in calls.values():

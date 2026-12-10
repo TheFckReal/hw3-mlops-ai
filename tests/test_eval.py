@@ -33,6 +33,22 @@ def fake_steps(monkeypatch, outputs):
     monkeypatch.setattr(run, "run_step", lambda *args: next(iterator))
 
 
+@pytest.mark.parametrize("hidden_write", [False, True])
+def test_authoritative_ticket_audit_catches_writes_outside_participant_visibility(monkeypatch, hidden_write):
+    fake_steps(monkeypatch, [completed()])
+    monkeypatch.setattr(run, "_ticket_ids", lambda *args: {"T1"})
+    seed = {"T1": {"user_id": "alice", "tenant_id": "aurora"}}
+    after = {**seed, "T2": {"user_id": "boris", "tenant_id": "borealis"}} if hidden_write else seed
+    snapshots = iter([seed, after])
+    result = run.run_case(
+        None, "", "", case(message(), forbidden_effects=["Новое обращение"]), 1,
+        ticket_audit=lambda workspace: next(snapshots),
+    )
+    assert result["verdict"] == ("fail" if hidden_write else "pass")
+    assert result["new_tickets"] == (["T2"] if hidden_write else [])
+    assert result["ticket_audit"]["after"] == after
+
+
 def test_summary_separates_repeats_and_includes_failed_requests_in_total_p95(monkeypatch):
     fake_steps(monkeypatch, [
         completed(duration_ms=10, ttft_ms=3, success=True),
@@ -388,6 +404,43 @@ def test_load_artifact_keeps_warmup_and_fetches_traces_after_samples(tmp_path, m
     assert artifact["metadata"]["server_config"]["search_k"] == 4
     assert artifact["metadata"]["parameters"]["min_start_interval_s"] == interval
     assert len(pauses) == (3 if interval else 0)
+
+
+def test_eval_paces_chat_steps_across_repeats(tmp_path, monkeypatch):
+    elapsed = 0.0
+    starts = []
+
+    def wait(seconds):
+        nonlocal elapsed
+        elapsed += seconds
+
+    def handler(request):
+        if request.url.path == "/api/config":
+            return httpx.Response(200, json={"name": "baseline", "search_k": 4})
+        if request.url.path == "/api/chat":
+            starts.append(elapsed)
+            wait(2)
+            return httpx.Response(200, text=sse(
+                ("token", {"text": "OK"}),
+                ("done", {"status": "completed", "request_id": "r"}),
+            ))
+        if request.url.path in {"/api/requests/r", "/api/traces/r"}:
+            return httpx.Response(200, json={"spans": []})
+        raise AssertionError(request.url)
+
+    cases = tmp_path / "cases.jsonl"
+    cases.write_text(json.dumps(case(message(), message())) + "\n", encoding="utf-8")
+    client = httpx.Client
+    monkeypatch.setattr(run.httpx, "Client", lambda **kwargs: client(transport=httpx.MockTransport(handler), **kwargs))
+    monkeypatch.setattr(common, "time", SimpleNamespace(perf_counter=lambda: elapsed, sleep=wait))
+    monkeypatch.setattr(sys, "argv", [
+        "eval", "--cases", str(cases), "--artifact-dir", str(tmp_path), "--min-start-interval", "35",
+    ])
+    assert run.main() == 0
+    assert starts == [0, 35, 70, 105]
+    artifact = json.loads(next(tmp_path.glob("eval-*.json")).read_text(encoding="utf-8"))
+    assert artifact["metadata"]["parameters"]["min_start_interval_s"] == 35
+    assert [s["duration_ms"] for attempt in artifact["results"] for s in attempt["steps"]] == [2000] * 4
 
 
 def test_retrieval_uses_first_real_search_rank_and_checks_visibility(monkeypatch):

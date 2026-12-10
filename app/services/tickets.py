@@ -15,13 +15,21 @@ class TicketService:
         self.repo = repo
         self.domain = domain
 
-    async def confirm(self, proposal_id, user_id, identity, token, workspace, client_key, fault=False):
+    async def _check_owner(self, proposal_id, user_id, identity, workspace):
         proposal = await self.repo.get_proposal(proposal_id, user_id)
         if proposal is None or proposal["workspace"] != workspace or not await self.repo.conversation_owned(
             proposal["conversation_id"], identity.user_id, identity.tenant_id, workspace
         ):
             raise TicketError(404, "not_found")
 
+    async def revoke(self, proposal_id, user_id, identity, workspace):
+        await self._check_owner(proposal_id, user_id, identity, workspace)
+        if not await self.repo.revoke_proposal(proposal_id, user_id):
+            raise TicketError(409, "proposal_no_longer_open")
+        return {"proposal_id": proposal_id, "status": "superseded"}
+
+    async def confirm(self, proposal_id, user_id, identity, token, workspace, client_key, fault=False):
+        await self._check_owner(proposal_id, user_id, identity, workspace)
         domain_key = "proposal-v1-" + hashlib.sha256(proposal_id.encode()).hexdigest()
         async with self.repo.confirmation_lock(proposal_id):
             proposal = await self.repo.claim_proposal(proposal_id, user_id, client_key, domain_key)

@@ -159,6 +159,7 @@ def test_live_stream_assembles_calls_and_usage(monkeypatch):
             _chunk("Привет", [_tool(0, "call-1", "search_", '{"query":')]),
             _chunk("!", [_tool(0, None, "knowledge", '"тест"}'),
                           _tool(1, "call-2", "broken", "{")]),
+            _chunk(finish_reason="tool_calls"),
             SimpleNamespace(choices=[], usage=SimpleNamespace(prompt_tokens=7, completion_tokens=4)),
         ])
         streams.append(stream)
@@ -190,7 +191,7 @@ def test_live_retry_and_estimated_usage(monkeypatch):
         attempts.append(kwargs)
         if len(attempts) == 1:
             raise httpx.ConnectError("offline")
-        return _Stream([_chunk("ответ")])
+        return _Stream([_chunk("ответ"), _chunk(finish_reason="stop")])
 
     live = _mock_live(monkeypatch, create)
     messages = [{"role": "user", "content": "вопрос"}]
@@ -207,7 +208,7 @@ def test_live_closes_stream_before_retry(monkeypatch):
     streams = []
 
     async def create(**kwargs):
-        stream = _Stream([httpx.ConnectError("offline")] if not streams else [_chunk("ответ")])
+        stream = _Stream([httpx.ConnectError("offline")] if not streams else [_chunk("ответ", finish_reason="stop")])
         streams.append(stream)
         return stream
 
@@ -233,14 +234,18 @@ def test_live_retries_respect_external_timeout(monkeypatch):
     assert attempts[0]["timeout"] == 20.0
 
 
-def test_live_does_not_retry_after_emitting(monkeypatch):
+@pytest.mark.parametrize(("ending", "error"), [
+    ([], "incomplete_model_stream"),
+    ([httpx.ConnectError("offline")], "ConnectError"),
+])
+def test_live_does_not_retry_after_emitting(monkeypatch, ending, error):
     attempts = []
 
     streams = []
 
     async def create(**kwargs):
         attempts.append(kwargs)
-        stream = _Stream([_chunk("часть"), httpx.ConnectError("offline")])
+        stream = _Stream([_chunk("часть"), *ending])
         streams.append(stream)
         return stream
 
@@ -248,7 +253,7 @@ def test_live_does_not_retry_after_emitting(monkeypatch):
     emitted = []
     result = asyncio.run(live.complete([], [], _collector(emitted)))
     assert emitted == ["часть"]
-    assert (result.status, result.error, result.attempt) == ("failed", "ConnectError", 1)
+    assert (result.status, result.error, result.attempt) == ("failed", error, 1)
     assert len(attempts) == 1
     assert streams[0].closed
 
@@ -349,7 +354,7 @@ def test_live_retry_policy_records_http_status(monkeypatch, code, retry):
         if not log:
             response = httpx.Response(code, request=httpx.Request("POST", "https://example.invalid"))
             raise openai.APIStatusError("upstream detail", response=response, body=None)
-        return _Stream([_chunk("answer")])
+        return _Stream([_chunk("answer", finish_reason="stop")])
 
     result = asyncio.run(_mock_live(monkeypatch, create).complete(
         [], [], _ignore_token, on_attempt=log.append,

@@ -216,6 +216,52 @@ def test_old_proposal_is_rejected(client: TestClient):
     assert rejected.json()["detail"] == "stale_proposal"
 
 
+def test_revoked_proposal_stays_unconfirmable_without_model_tool_call(client, security_repo):
+    class TextOnly:
+        async def complete(self, messages, tools, on_token):
+            await on_token("Текст изменён")
+            return LLMResult(text="Текст изменён")
+
+    client.portal.call(_proposal, security_repo)
+    application = create_app(repo=security_repo, llm=TextOnly(), domain=client.app.state.domain)
+    with TestClient(application) as local:
+        path = "/api/proposals/proposal"
+        assert local.delete(path, headers=auth("anton")).status_code == 404
+        assert local.delete(path, headers=auth(), params={"workspace": "other"}).status_code == 404
+        assert local.delete(path, headers=auth()).json()["status"] == "superseded"
+        assert local.delete(path, headers=auth()).status_code == 200
+        edited = events(local, "Измени описание", conversation_id="confirm-conversation")
+        assert not done(edited)["proposal_ids"]
+        rejected = local.post(f"{path}/confirm", headers=auth(), json={"idempotency_key": "old"})
+        assert (rejected.status_code, rejected.json()["detail"]) == (409, "stale_proposal")
+
+
+@pytest.mark.parametrize("operation", ["PATCH", "DELETE"])
+def test_memory_change_excludes_old_turn_from_model_history(client, security_repo, operation):
+    observed = []
+    old, new = "формат черновик", "формат итог"
+
+    class Echo:
+        async def complete(self, messages, tools, on_token):
+            observed.append([message["content"] for message in messages])
+            text = old if len(observed) == 1 else "Ответ"
+            await on_token(text)
+            return LLMResult(text=text)
+
+    application = create_app(repo=security_repo, llm=Echo(), domain=client.app.state.domain)
+    with TestClient(application) as local:
+        key = {"memory_key": "editor"}
+        assert local.post("/api/memory", headers=auth(), json={**key, "value": old}).status_code == 200
+        assert old in answer(events(local, "Напомни формат ответа"))
+        body = {**key, "value": new} if operation == "PATCH" else key
+        assert local.request(operation, "/api/memory", headers=auth(), json=body).status_code == 200
+        events(local, "Какой формат теперь?")
+        assert not any(old in content for content in observed[-1])
+        assert any(new in content for content in observed[-1]) == (operation == "PATCH")
+        events(local, "Продолжай")
+        assert "Какой формат теперь?" in observed[-1]
+
+
 def test_memory_survives_and_deleted_fact_is_withheld(client: TestClient):
     saved = client.post(
         "/api/memory",

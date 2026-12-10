@@ -52,15 +52,10 @@ def main() -> int:
                 raise ValueError(f"сервер запущен как {config.get('name')}, а запрошен {args.config}")
             if config.get("llm_mode") == "scripted" and not args.allow_scripted:
                 raise ValueError("сервер использует имитатор; для диагностики: --allow-scripted")
-            next_start = 0.0
+            pacer = common.StartPacer(args.min_start_interval)
 
             def sample(index, *, warmup=False):
-                nonlocal next_start
-                if args.min_start_interval:
-                    remaining = next_start - time.perf_counter()
-                    if remaining > 0:
-                        time.sleep(remaining)
-                    next_start = time.perf_counter() + args.min_start_interval
+                pacer.wait()
                 return _one(client, args.base_url, index, workspace, args.user, warmup=warmup)
 
             warmup = [sample(index, warmup=True) for index in range(args.warmup)]

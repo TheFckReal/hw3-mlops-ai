@@ -339,7 +339,7 @@ class PostgresRepo:
                 (uuid.uuid4().hex, role, content, request_id, conversation_id),
             )
 
-    async def history(self, conversation_id: str, limit: int) -> list[dict]:
+    async def history(self, conversation_id: str, limit: int, memory_owner: str | None = None) -> list[dict]:
         if limit <= 0:
             return []
         async with self._conn() as conn:
@@ -352,9 +352,13 @@ class PostgresRepo:
                 WHERE m.conversation_id = %s AND r.conversation_id = c.conversation_id
                   AND r.user_id = c.user_id AND r.tenant_id = c.tenant_id AND r.workspace = c.workspace
                   AND r.status IN ('completed', 'limited')
+                  AND r.started_at >= COALESCE(
+                      (SELECT max(updated_at) FROM memory_facts WHERE user_id = %s AND version > 1),
+                      '-infinity'::timestamptz
+                  )
                 ORDER BY m.created_at
                 """,
-                (conversation_id,),
+                (conversation_id, memory_owner),
             )).fetchall())[-limit:]
 
     async def finish_request(self, request_id, status, answer, sources, tools, error, ttft_ms) -> bool:
@@ -441,6 +445,15 @@ class PostgresRepo:
                     (client_key, domain_key, proposal_id),
                 )).fetchone()
             return row
+
+    async def revoke_proposal(self, proposal_id: str, user_id: str) -> bool:
+        async with self._conn() as conn:
+            cursor = await conn.execute(
+                """UPDATE proposals SET status = 'superseded'
+                   WHERE proposal_id = %s AND user_id = %s AND status IN ('open', 'superseded')""",
+                (proposal_id, user_id),
+            )
+            return cursor.rowcount == 1
 
     async def mark_proposal(self, proposal_id: str, status: str, idempotency_key: str, ticket_id: str | None) -> None:
         async with self._conn() as conn:

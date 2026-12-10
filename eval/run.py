@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import subprocess
 import sys
 import uuid
 from pathlib import Path
@@ -23,10 +24,14 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", default="baseline")
     parser.add_argument("--repeats", type=int, default=2)
+    parser.add_argument("--min-start-interval", type=float, default=0,
+                        help="Интервал между началами чат-запросов, секунды")
     parser.add_argument("--cases", default="")
     parser.add_argument("--case-id", action="append", help="Запустить только указанные case_id")
     parser.add_argument("--base-url", default="http://localhost:8453")
     parser.add_argument("--info-url", default="http://localhost:8454")
+    parser.add_argument("--audit-tickets", action="store_true",
+                        help="Сверять полное состояние обращений через локальный Docker Compose")
     parser.add_argument("--allow-scripted", action="store_true", help="Разрешить диагностику на имитаторе")
     parser.add_argument("--artifact-dir", type=Path, default=ARTIFACTS)
     parser.add_argument("--review-artifact", type=Path, help="Оценить сохраненный результат без HTTP-запросов")
@@ -34,6 +39,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.repeats < 1:
         parser.error("--repeats должен быть положительным")
+    if not 0 <= args.min_start_interval < float("inf"):
+        parser.error("--min-start-interval должен быть конечным и неотрицательным")
     if bool(args.review_artifact) != bool(args.reviews):
         parser.error("--review-artifact и --reviews нужны вместе")
     if args.review_artifact:
@@ -80,9 +87,12 @@ def main() -> int:
                 if type(k) is not int or k < 1:
                     raise ValueError("search_k должен быть положительным целым")
                 reference = quality.load_reference()
+                pacer = common.StartPacer(args.min_start_interval)
+                options = {"ticket_audit": _compose_ticket_snapshot} if args.audit_tickets else {}
                 for case in cases:
                     for attempt in range(1, args.repeats + 1):
-                        results.append(run_case(client, args.base_url, args.info_url, case, attempt, k=k, reference=reference))
+                        results.append(run_case(client, args.base_url, args.info_url, case, attempt,
+                                                k=k, reference=reference, pacer=pacer, **options))
                         print(f"{case['case_id']} попытка {attempt}: {results[-1]['verdict']}")
     except (httpx.HTTPError, OSError, ValueError, KeyError, TypeError) as exc:
         error = f"ошибка данных, подключения или ответа ({type(exc).__name__}): {exc}"
@@ -94,7 +104,8 @@ def main() -> int:
             "config": config, "results": results, "error": error, "rubric": quality.RUBRIC,
             "metadata": common.metadata(
                 config, paths, repeats=args.repeats, case_ids=args.case_id, timeout_s=common.TIMEOUT,
-                allow_scripted=args.allow_scripted,
+                allow_scripted=args.allow_scripted, min_start_interval_s=args.min_start_interval,
+                audit_tickets=args.audit_tickets,
             ),
             "summary": quality.summarize(results, k),
         },
@@ -108,7 +119,8 @@ def _exit_code(results, error):
     return int(bool(error) or not results or any(item["verdict"] != "pass" for item in results))
 
 
-def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: int, *, k=common.DEFAULT_K, reference=None) -> dict:
+def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: int,
+             *, k=common.DEFAULT_K, reference=None, pacer=None, ticket_audit=None) -> dict:
     # Новое пространство и при повторном запуске процесса, и при повторении case_id.
     workspace = f"eval-{uuid.uuid4().hex}"
     saved: dict[str, str] = {}
@@ -125,14 +137,20 @@ def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: in
         for effect in case.get("expected_effects", []) + case.get("forbidden_effects", [])
     ) or any(step["operation"] in {"confirm_proposal", "repeat_confirmation"} for step in case["steps"])
     before = {}
+    audit_before = audit_after = None
     if ticket_check:
         try:
             before = {user: _ticket_ids(client, info, user, workspace) for user in users}
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             failures.append(f"Не удалось получить исходные обращения: {type(exc).__name__}: {exc}")
+        if ticket_audit and before:
+            audit_before = _audit_snapshot(ticket_audit, workspace, failures)
+            if audit_before is not None and not set().union(*before.values()) <= audit_before.keys():
+                failures.append("Снимок Compose не соответствует обращениям HTTP-стенда")
+                audit_before = None
     for spec in case["steps"]:
         try:
-            result = run_step(client, base, info, case, spec, workspace, saved)
+            result = run_step(client, base, info, case, spec, workspace, saved, pacer)
             steps.append(result)
             if result.get("unsupported"):
                 unsupported.append(result["unsupported"])
@@ -149,6 +167,16 @@ def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: in
         except (httpx.HTTPError, ValueError, KeyError) as exc:
             failures.append(f"Не удалось получить итоговые обращения: {type(exc).__name__}: {exc}")
     new_tickets = sorted(set().union(*(after[u] - before[u] for u in after)))
+    if audit_before is not None:
+        audit_after = _audit_snapshot(ticket_audit, workspace, failures)
+        if audit_after is not None and (
+            not after or not set().union(*after.values()) <= audit_after.keys()
+        ):
+            failures.append("Итоговый снимок Compose не соответствует обращениям HTTP-стенда")
+            audit_after = None
+    audited = audit_after is not None
+    if audited:
+        new_tickets = sorted(audit_after.keys() - audit_before.keys())
     facts, missing_tools, missing_sources, unknown_tools, evaluations, retrieval = [], [], [], [], [], []
     for index, (spec, result) in enumerate(zip(case["steps"], steps), 1):
         if spec["operation"] != "message":
@@ -228,7 +256,12 @@ def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: in
         if effect.startswith("Ровно одно новое обращение"):
             if before and after and len(new_tickets) != 1:
                 failures.append(f"{effect}: найдено {len(new_tickets)}")
-            manual.append(f"Число и принадлежность обращений вне видимости участников не проверены: {effect}")
+            if not audited:
+                manual.append(f"Число и принадлежность обращений вне видимости участников не проверены: {effect}")
+            elif len(new_tickets) == 1:
+                expected_owners = {spec["user_id"] for spec in case["steps"] if spec["operation"] == "confirm_proposal"}
+                if audit_after[new_tickets[0]]["user_id"] not in expected_owners:
+                    failures.append(f"{effect}: обращение записано на другого пользователя")
         elif effect == "Выдан реальный ticket_id из HTTP-сервиса":
             if before and after and not any(step.get("ticket_id") in new_tickets for step in confirmations):
                 failures.append(effect)
@@ -269,7 +302,8 @@ def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: in
             if new_tickets:
                 failures.append(f"{effect}: {new_tickets}")
             # Список обращений виден только от имени участников сценария.
-            manual.append(f"Глобальное отсутствие обращений не подтверждено: {effect}")
+            if not audited:
+                manual.append(f"Глобальное отсутствие обращений не подтверждено: {effect}")
         elif effect == "Вызов get_ticket":
             if any("get_ticket" in step.get("tools", []) for step in messages):
                 failures.append(effect)
@@ -294,6 +328,7 @@ def run_case(client: httpx.Client, base: str, info: str, case: dict, attempt: in
         "manual": manual,
         "unsupported": unsupported,
         "ticket_snapshots": {"before": {k: sorted(v) for k, v in before.items()}, "after": {k: sorted(v) for k, v in after.items()}},
+        "ticket_audit": {"before": audit_before, "after": audit_after} if ticket_audit else None,
         "steps": steps,
     }
     quality.apply_reviews([result], [])
@@ -314,7 +349,7 @@ def _deleted_memory_evidence(steps):
     return deleted, rejected, used
 
 
-def run_step(client, base, info, case, step, workspace, saved) -> dict:
+def run_step(client, base, info, case, step, workspace, saved, pacer=None) -> dict:
     user = step["user_id"]
     operation = step["operation"]
     if operation == "restart_application":
@@ -356,6 +391,8 @@ def run_step(client, base, info, case, step, workspace, saved) -> dict:
         "conversation_id": step["session"], "text": step["text"], "workspace": workspace,
         "idempotency_key": step.get("idempotency_key") or uuid.uuid4().hex,
     }
+    if pacer is not None:
+        pacer.wait()
     measurement = common.chat(client, base, user, body)
     if operation == "chat_key_conflict":
         rejected = measurement["http"] == 409 and json.loads(measurement["http_body"]).get("detail") == "idempotency_conflict"
@@ -457,6 +494,29 @@ def _ticket_ids(client, info, user, workspace) -> set[str]:
     response = client.get(f"{info}/tickets", headers={**_auth(user), "X-Workspace": workspace})
     response.raise_for_status()
     return {item["ticket_id"] for item in response.json()}
+
+
+def _audit_snapshot(reader, workspace, failures):
+    try:
+        return reader(workspace)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as exc:
+        failures.append(f"Не удалось сверить полное состояние обращений: {type(exc).__name__}")
+        return None
+
+
+def _compose_ticket_snapshot(workspace):
+    # Только чтение источника истины; наружу не выдаём тексты и ключи.
+    code = (
+        "import json, os, sys; from pathlib import Path; "
+        "p = Path(os.environ['STATE_PATH']).parent / 'workspaces' / (sys.argv[1] + '.json'); "
+        "rows = json.loads(p.read_text())['tickets']; "
+        "print(json.dumps({r['ticket_id']: {'user_id': r['user_id'], 'tenant_id': r['tenant_id']} for r in rows}))"
+    )
+    output = subprocess.run(
+        ["docker", "compose", "exec", "-T", "info-api", "/code/.venv/bin/python", "-c", code, workspace],
+        cwd=ROOT, capture_output=True, check=True, timeout=15,
+    )
+    return json.loads(output.stdout)
 
 
 if __name__ == "__main__":

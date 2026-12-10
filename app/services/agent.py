@@ -350,7 +350,8 @@ class _PromptContext:
                          for item in rejected],
         })
         started = time.perf_counter()
-        self.history = await turn.repo.history(turn.conversation_id, turn.settings.max_history)
+        # Реплики до изменения памяти могут содержать прежнее значение факта.
+        self.history = await turn.repo.history(turn.conversation_id, turn.settings.max_history, turn.memory_user)
         await turn.repo.add_span(turn.state.request_id, "history", _ms(started), {"found": len(self.history)})
         return memory_span
 

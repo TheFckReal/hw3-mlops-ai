@@ -198,6 +198,15 @@ def create_app(repo=None, domain=None, llm=None, settings: Settings | None = Non
             ) if proposal.get("confirmation_safe")
         ]
 
+    @application.delete("/api/proposals/{proposal_id}")
+    async def revoke_proposal(proposal_id: str, auth: Authenticated, service: TicketDep, workspace: str | None = None):
+        identity, _ = auth
+        scope = _workspace(workspace)
+        try:
+            return await service.revoke(proposal_id, _scoped(scope, identity.user_id), identity, scope)
+        except TicketError as exc:
+            raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
     @application.post("/api/proposals/{proposal_id}/confirm")
     async def confirm(
         proposal_id: str,

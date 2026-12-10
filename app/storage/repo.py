@@ -94,6 +94,7 @@ class MemoryRepo:
         self.llm_calls: list[dict] = []
         self.conversations: dict[str, tuple[str, str, str]] = {}
         self._confirmation_locks: dict[str, asyncio.Lock] = {}
+        self._memory_changed_at: dict[str, float] = {}
 
     async def replace_chunks(self, chunks: list[dict], index_version: str) -> None:
         async with self._lock:
@@ -145,6 +146,7 @@ class MemoryRepo:
             else:
                 previous = self.facts[fact_id]
                 fact = Fact(previous.fact_id, user_id, memory_key, value, previous.version + 1, False)
+                self._memory_changed_at[user_id] = time.monotonic()
             self.facts[fact.fact_id] = fact
             self.vectors[fact.fact_id] = (user_id, vector)
             return fact
@@ -157,6 +159,7 @@ class MemoryRepo:
             fact = self.facts[fact_id]
             deleted = Fact(fact.fact_id, fact.user_id, fact.memory_key, fact.value, fact.version + 1, True)
             self.facts[fact_id] = deleted
+            self._memory_changed_at[user_id] = time.monotonic()
             return deleted
 
     async def search_memory(self, vector: list[float], user_id: str, k: int) -> tuple[list[Fact], list[dict]]:
@@ -257,6 +260,7 @@ class MemoryRepo:
                 deepcopy(state), status="running", answer="", sources=[], tools=[],
                 error="", ttft_ms=None, replay=False, attempt_timeout_seconds=duration,
             )
+            stored._started_at = now
             stored._expires_at = now + duration
             expire_stale()
             if request is not None:
@@ -278,12 +282,14 @@ class MemoryRepo:
                 }
             )
 
-    async def history(self, conversation_id: str, limit: int) -> list[dict]:
+    async def history(self, conversation_id: str, limit: int, memory_owner: str | None = None) -> list[dict]:
         async with self._lock:
+            changed_at = self._memory_changed_at.get(memory_owner, float("-inf"))
             visible = {
                 request.request_id
                 for request in self.requests.values()
                 if request.status in {"completed", "limited"}
+                and getattr(request, "_started_at", float("-inf")) >= changed_at
             }
             rows = [
                 message
@@ -353,6 +359,14 @@ class MemoryRepo:
                 item["idempotency_key"] = client_key
                 item["domain_idempotency_key"] = domain_key
             return dict(item)
+
+    async def revoke_proposal(self, proposal_id: str, user_id: str) -> bool:
+        async with self._lock:
+            item = self.proposals.get(proposal_id)
+            if not item or item["user_id"] != user_id or item["status"] not in {"open", "superseded"}:
+                return False
+            item["status"] = "superseded"
+            return True
 
     async def mark_proposal(self, proposal_id: str, status: str, idempotency_key: str, ticket_id: str | None) -> None:
         async with self._lock:
